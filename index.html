@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Helpers: Helping Mom at Home - Bu Atika</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Fredoka & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tone.js untuk Musik Latar (BGM) & Efek Interaktif -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        :root {
+            --font-display: 'Fredoka', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fde047 0%, #fbbf24 45%, #38bdf8 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        h1, h2, h3, h4, .font-fredoka {
+            font-family: var(--font-display);
+        }
+
+        /* Latar Belakang Video/Gambar Utama dengan Fallback Cerah */
+        .bg-media-container {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #0ea5e9 100%);
+            overflow: hidden;
+        }
+
+        .bg-media-container video,
+        .bg-media-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 1;
+        }
+
+        /* Lapisan pelindung sangat tipis agar teks terbaca tanpa menutupi animasi latar */
+        .bg-overlay-soft {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.04) 0%, rgba(254, 243, 199, 0.16) 100%);
+            pointer-events: none;
+        }
+
+        /* Panel kaca transparan cerah agar video animasi latar belakang tetap tembus pandang */
+        .glass-panel-clear {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        /* Desain Tombol 3D Kartun Cerah (Emas / Amber / Kuning Cerah) */
+        .btn-3d-gold {
+            background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+            color: #451a03;
+            border: 3px solid #fef08a;
+            box-shadow: 0 6px 0 #b45309, 0 10px 20px rgba(180, 83, 9, 0.35);
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        .btn-3d-gold:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(180deg, #fef08a 0%, #fbbf24 100%);
+            box-shadow: 0 8px 0 #b45309, 0 14px 24px rgba(180, 83, 9, 0.4);
+        }
+
+        .btn-3d-gold:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b45309, 0 4px 10px rgba(180, 83, 9, 0.3);
+        }
+
+        .btn-3d-gold.active-tab {
+            background: linear-gradient(180deg, #fffbeb 0%, #fde047 100%);
+            border-color: #f59e0b;
+            color: #78350f;
+            box-shadow: 0 4px 0 #d97706, 0 0 0 4px rgba(251, 191, 36, 0.5);
+            transform: translateY(1px);
+        }
+
+        .btn-3d-sky {
+            background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+            color: #ffffff;
+            border: 3px solid #bae6fd;
+            box-shadow: 0 5px 0 #0369a1, 0 8px 16px rgba(3, 105, 161, 0.3);
+            transition: all 0.15s ease;
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        .btn-3d-sky:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        .btn-3d-sky:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0369a1;
+        }
+
+        .btn-3d-emerald {
+            background: linear-gradient(180deg, #6ee7b7 0%, #059669 100%);
+            color: #ffffff;
+            border: 3px solid #a7f3d0;
+            box-shadow: 0 5px 0 #047857, 0 8px 16px rgba(4, 120, 87, 0.3);
+            transition: all 0.15s ease;
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        .btn-3d-emerald:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        .btn-3d-emerald:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #047857;
+        }
+
+        /* Kartu Pos Kartun 3D Emas */
+        .pos-card-gold {
+            background: linear-gradient(145deg, #fef9c3 0%, #fde047 50%, #fbbf24 100%);
+            border: 4px solid #ffffff;
+            box-shadow: 0 10px 0 #d97706, 0 18px 30px rgba(180, 83, 9, 0.25);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .pos-card-gold:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 14px 0 #b45309, 0 24px 36px rgba(180, 83, 9, 0.35);
+        }
+
+        /* Flip Card 3D untuk Modul 3 */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.75rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Animasi Melayang & Denyut */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar Cerah */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fef9c3;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 10px;
+            border: 2px solid #fef9c3;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d97706;
+        }
+
+        /* Kanvas Game Responsif */
+        #raceCanvas {
+            width: 100%;
+            height: 290px;
+            display: block;
+            border-radius: 1.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-amber-950">
+
+    <!-- LATAR BELAKANG VIDEO / GAMBAR UTAMA (https://imgur.com/byT7eBv) -->
+    <div class="bg-media-container" id="bgMediaContainer">
+        <!-- Video bergerak utama dengan cadangan GIF animasi beresolusi tinggi -->
+        <video id="bgVideo" autoplay loop muted playsinline poster="https://i.imgur.com/byT7eBv.gif" onerror="this.style.display='none'">
+            <source src="https://i.imgur.com/byT7eBv.mp4" type="video/mp4">
+        </video>
+        <img id="bgImageFallback" src="https://i.imgur.com/byT7eBv.gif" alt="Holiday Helpers Animated Background" 
+             onerror="this.src='https://i.imgur.com/byT7eBv.jpg'; this.onerror=function(){this.style.display='none';};">
+    </div>
+    <div class="bg-overlay-soft"></div>
+
+    <!-- NOTIFIKASI TOAST PENGGANTI ALERT -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. GERBANG MASUK (WELCOME & IDENTITY GATE)                            -->
+    <!-- ===================================================================== -->
+    <section id="welcomeGate" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-4xl glass-panel-clear rounded-[2rem] border-4 border-amber-300 shadow-2xl overflow-hidden">
+            <!-- Header Pita Cerah -->
+            <div class="bg-gradient-to-r from-amber-400 via-yellow-300 to-sky-400 px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b-4 border-amber-200">
+                <div class="flex items-center gap-3">
+                    <span class="bg-white text-amber-600 w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-md border-2 border-amber-300">
+                        🏡
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100/90 px-2.5 py-0.5 rounded-full">
+                            Multimedia Pembelajaran Interaktif (MPI)
+                        </span>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-900">Bahasa Inggris Percakapan Keluarga (SD & SMP)</h2>
+                    </div>
+                </div>
+                <button type="button" onclick="playTeacherGreeting()" class="btn-3d-gold px-4 py-2 rounded-2xl text-sm flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-volume-high text-amber-800"></i>
+                    <span>Sapaan Bu Atika</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
+                <!-- Kolom Kiri: Cover Visual Animasi Bergerak (https://imgur.com/UKrr6Nb & https://imgur.com/byT7eBv) -->
+                <div class="lg:col-span-6 flex flex-col items-center">
+                    <div class="relative w-full rounded-3xl overflow-hidden border-4 border-amber-300 shadow-xl bg-gradient-to-br from-amber-200 via-yellow-100 to-sky-200 aspect-[4/3] group">
+                        <video autoplay loop muted playsinline class="w-full h-full object-cover" onerror="this.style.display='none'">
+                            <source src="https://i.imgur.com/UKrr6Nb.mp4" type="video/mp4">
+                            <source src="https://i.imgur.com/byT7eBv.mp4" type="video/mp4">
+                        </video>
+                        <img src="https://i.imgur.com/UKrr6Nb.gif" 
+                             alt="Cover Animasi Holiday Helpers Bersama Bu Atika" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                             onerror="this.src='https://i.imgur.com/UKrr6Nb.jpg'; this.onerror=function(){this.src='https://i.imgur.com/byT7eBv.gif';};">
+                        <div class="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-sm rounded-2xl p-3 border-2 border-amber-300 shadow-md flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-200 flex items-center justify-center text-2xl shrink-0 border-2 border-amber-500">
+                                🧕
+                            </div>
+                            <div class="text-xs leading-snug">
+                                <p class="font-bold text-amber-900 font-fredoka text-sm">Dipandu oleh Bu Atika</p>
+                                <p class="text-slate-600">"Assalamu'alaikum! Yuk seru-seruan belajar bahasa Inggris sambil bantu Ibu di rumah!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Judul & Form Identitas -->
+                <div class="lg:col-span-6 flex flex-col justify-center">
+                    <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 border-2 border-amber-300 px-3.5 py-1 rounded-full text-xs font-bold w-fit mb-3">
+                        <i class="fa-solid fa-sparkles text-amber-500"></i> Daily Chores & Holiday Conversation
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-2">
+                        Holiday Helpers: <span class="text-amber-500 drop-shadow-sm">Helping Mom at Home</span>
+                    </h1>
+                    <p class="text-slate-600 font-medium text-sm sm:text-base mb-5">
+                        Serunya Libur Sekolah dengan Membantu Ibu di Rumah Bersama Bu Atika. Isi identitasmu dulu sebelum memulai petualangan belajar!
+                    </p>
+
+                    <form id="loginForm" onsubmit="handleEnterApp(event)" class="space-y-4 bg-amber-50/90 p-5 rounded-3xl border-2 border-amber-200">
+                        <div>
+                            <label for="studentName" class="block text-sm font-bold text-amber-950 mb-1.5 font-fredoka">
+                                <i class="fa-solid fa-user-graduate text-amber-500 mr-1.5"></i> Nama Lengkap Peserta
+                            </label>
+                            <input type="text" id="studentName" placeholder="Contoh: Raka Pratama / Aisyah Putri" required
+                                   class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 bg-white focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-200 font-medium text-slate-800">
+                        </div>
+
+                        <div>
+                            <label for="studentClass" class="block text-sm font-bold text-amber-950 mb-1.5 font-fredoka">
+                                <i class="fa-solid fa-school text-sky-500 mr-1.5"></i> Kelas / Jenjang / Kelompok
+                            </label>
+                            <input type="text" id="studentClass" placeholder="Contoh: Kelas 5 SD / Kelas 7 SMP / Kelompok Ceria" required
+                                   class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 bg-white focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-200 font-medium text-slate-800">
+                        </div>
+
+                        <div id="gateErrorMsg" class="hidden text-xs font-bold text-rose-700 bg-rose-100 border border-rose-300 px-3 py-2 rounded-xl">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Mohon lengkapi Nama Lengkap dan Kelas / Kelompok terlebih dahulu ya!
+                        </div>
+
+                        <button type="submit" class="w-full btn-3d-gold py-4 px-6 rounded-2xl text-lg sm:text-xl flex items-center justify-center gap-3 cursor-pointer mt-2">
+                            <span>MASUK KE RUANG BELAJAR!</span>
+                            <i class="fa-solid fa-rocket"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. APLIKASI UTAMA (BILAH NAVIGASI TUNGGAL + KONTEN 4 POS)              -->
+    <!-- ===================================================================== -->
+    <div id="mainApp" class="hidden min-h-screen flex flex-col">
+        
+        <!-- BILAH NAVIGASI ATAS TUNGGAL & RAPI -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-amber-300 shadow-lg">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
+                
+                <!-- Baris Atas: Identitas, Progres, Kontrol Suara Bu Atika & BGM Auto-Ducking -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-amber-100 via-yellow-50 to-sky-100 px-3.5 py-2 rounded-2xl border-2 border-amber-200">
+                    <!-- Info Siswa -->
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-300 border-2 border-white shadow flex items-center justify-center text-xl">
+                            🧕
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="displayStudentName" class="font-fredoka font-bold text-slate-900 text-sm sm:text-base">Siswa Hebat</span>
+                                <span id="displayStudentClass" class="text-xs font-bold bg-amber-300 text-amber-950 px-2.5 py-0.5 rounded-full">Kelas</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 font-medium hidden sm:block">Holiday Helpers: Helping Mom at Home</p>
+                        </div>
+                    </div>
+
+                    <!-- Indikator Progres Belajar (%) -->
+                    <div class="flex items-center gap-2.5 bg-white px-3 py-1.5 rounded-xl border-2 border-amber-300 shadow-sm min-w-[160px] sm:min-w-[200px]">
+                        <div class="flex-1">
+                            <div class="flex justify-between text-xs font-bold text-amber-900 mb-1">
+                                <span>Progres Belajar</span>
+                                <span id="progressPercentText">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-amber-100 rounded-full overflow-hidden border border-amber-300">
+                                <div id="progressBarFill" class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Audio: Suara Guru, Volume Tombol/SFX & Musik Latar (BGM + Auto-Ducking) -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Tombol Suara Guru -->
+                        <button type="button" id="toggleTeacherVoiceBtn" onclick="toggleTeacherVoice()" 
+                                class="btn-3d-gold px-3 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
+                                title="Aktifkan/Matikan Suara Panduan Bu Atika">
+                            <i id="teacherVoiceIcon" class="fa-solid fa-volume-high"></i>
+                            <span id="teacherVoiceLabel">Suara Guru: ON</span>
+                        </button>
+
+                        <!-- Kontrol Volume Suara Tombol / Efek (SFX) -->
+                        <div class="flex items-center gap-1.5 bg-amber-100/95 border-2 border-amber-400 px-2.5 py-1.5 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-bell text-amber-800 text-xs"></i>
+                            <span class="text-xs font-bold text-amber-950">Tombol:</span>
+                            <input type="range" id="sfxVolumeSlider" min="0" max="100" value="25" oninput="updateSFXVolume(this.value)"
+                                   class="w-14 sm:w-16 accent-amber-600 cursor-pointer" title="Volume Suara Tombol & Efek">
+                            <span id="sfxVolumeValue" class="text-xs font-bold text-amber-950 w-8 text-right">25%</span>
+                        </div>
+
+                        <!-- Kontrol BGM + Slider Volume -->
+                        <div class="flex items-center gap-2 bg-amber-200/90 border-2 border-amber-400 px-3 py-1.5 rounded-xl shadow-sm">
+                            <button type="button" id="toggleBgmBtn" onclick="toggleBGM()" class="text-amber-950 hover:text-amber-700 font-bold text-xs sm:text-sm flex items-center gap-1 cursor-pointer">
+                                <i id="bgmIcon" class="fa-solid fa-music"></i>
+                                <span id="bgmLabel">BGM: ON</span>
+                            </button>
+                            <input type="range" id="bgmVolumeSlider" min="0" max="100" value="55" oninput="updateBGMVolume(this.value)"
+                                   class="w-16 sm:w-20 accent-amber-600 cursor-pointer" title="Volume Musik Latar">
+                            <span id="bgmVolumeValue" class="text-xs font-bold text-amber-950 w-8 text-right">55%</span>
+                            <span id="duckingBadge" class="hidden text-[10px] font-bold bg-sky-500 text-white px-1.5 py-0.5 rounded-md animate-pulse">Auto-Duck</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baris Bawah: Tab Navigasi Satu Baris (Semua Warna Cerah Emas) -->
+                <nav class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Navigasi Modul Utama">
+                    <button type="button" onclick="switchTab('home')" id="tab-home" class="nav-tab-btn btn-3d-gold active-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 cursor-pointer">
+                        <span>🗺️</span> <span>Peta Beranda</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tujuan')" id="tab-tujuan" class="nav-tab-btn btn-3d-gold px-3.5 py-2 rounded-2xl text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 cursor-pointer">
+                        <span>🎯</span> <span>01. Tujuan</span>
+                    </button>
+                    <button type="button" onclick="switchTab('materi')" id="tab-materi" class="nav-tab-btn btn-3d-gold px-3.5 py-2 rounded-2xl text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 cursor-pointer">
+                        <span>🔊</span> <span>02. Materi & Audio</span>
+                    </button>
+                    <button type="button" onclick="switchTab('flashcard')" id="tab-flashcard" class="nav-tab-btn btn-3d-gold px-3.5 py-2 rounded-2xl text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 cursor-pointer">
+                        <span>🃏</span> <span>03. Kartu Hafalan</span>
+                    </button>
+                    <button type="button" onclick="switchTab('game')" id="tab-game" class="nav-tab-btn btn-3d-gold px-3.5 py-2 rounded-2xl text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 cursor-pointer">
+                        <span>🏁</span> <span>04. Game Balap & Nilai</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- AREA KONTEN UTAMA -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+            <!-- =============================================================== -->
+            <!-- VIEW 0: PETA BERANDA (CARTOON LEARNING TRACK 4 POS EMAS)        -->
+            <!-- =============================================================== -->
+            <section id="view-home" class="space-y-6">
+                <!-- Banner Sapaan Bu Atika -->
+                <div class="glass-panel-clear rounded-[2rem] border-4 border-amber-300 p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-amber-300 via-yellow-200 to-sky-200 border-4 border-amber-400 shadow-lg flex items-center justify-center text-6xl shrink-0 animate-float">
+                        🧕
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <span class="inline-block bg-amber-200 text-amber-950 font-bold text-xs px-3 py-1 rounded-full mb-2">
+                            ✨ Peta Perjalanan Belajar Interaktif
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+                            Selamat Datang di Rumah Ceria Bu Atika!
+                        </h2>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                            Ayo ikuti jalur petualangan dari <strong>Start: Ruang Keluarga (Living Room)</strong> menuju <strong>Finis: Rumah Bersih & Nyaman (Clean & Cozy Home)</strong>. Klik setiap Pos Emas di bawah ini secara berurutan untuk mengumpulkan bintang dan memenangkan balapan!
+                        </p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                            <button type="button" onclick="speakIndonesian('Halo anak-anak hebat! Selamat datang di peta perjalanan belajar Holiday Helpers. Yuk mulai petualangan kita dari Pos 1 Tujuan Pembelajaran menuju Pos 4 Balap Mobil!')" 
+                                    class="btn-3d-gold px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-volume-high"></i> Dengarkan Panduan Peta
+                            </button>
+                            <button type="button" onclick="switchTab('tujuan')" class="btn-3d-sky px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer">
+                                <span>Mulai dari POS 01</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jalur Kartun 3D: START -> 4 POS EMAS -> FINIS -->
+                <div class="glass-panel-clear rounded-[2rem] border-4 border-amber-300 p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                    <!-- Titik START & FINIS Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-2 border-dashed border-amber-300">
+                        <div class="flex items-center gap-3 bg-sky-100 border-2 border-sky-300 px-4 py-2 rounded-2xl">
+                            <span class="text-2xl">🛋️</span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-sky-700 block">Titik Start</span>
+                                <span class="font-fredoka font-bold text-slate-900 text-sm sm:text-base">Ruang Keluarga (Living Room)</span>
+                            </div>
+                        </div>
+
+                        <div class="hidden md:flex items-center gap-2 text-amber-500 font-bold text-sm">
+                            <span>🚩</span>
+                            <div class="w-32 h-2 bg-amber-300 rounded-full"></div>
+                            <span>🚗💨</span>
+                            <div class="w-32 h-2 bg-amber-300 rounded-full"></div>
+                            <span>🏆</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 bg-emerald-100 border-2 border-emerald-300 px-4 py-2 rounded-2xl">
+                            <span class="text-2xl">✨🏡</span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-emerald-700 block">Garis Finis</span>
+                                <span class="font-fredoka font-bold text-slate-900 text-sm sm:text-base">Rumah Bersih & Nyaman (Clean & Cozy Home)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid 4 Kartu Pos Berwarna Cerah Emas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- POS 01 -->
+                        <div onclick="switchTab('tujuan')" class="pos-card-gold rounded-3xl p-6 cursor-pointer flex flex-col justify-between relative">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-white text-amber-900 font-fredoka font-extrabold text-sm px-3.5 py-1 rounded-full border-2 border-amber-500 shadow-sm">
+                                        POS 01
+                                    </span>
+                                    <span id="badge-pos-tujuan" class="text-xs font-bold bg-white/90 text-amber-800 px-2.5 py-1 rounded-full">
+                                        Belum Dibuka
+                                    </span>
+                                </div>
+                                <div class="w-16 h-16 rounded-2xl bg-white/90 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-md mb-4">
+                                    🎯
+                                </div>
+                                <h3 class="text-xl font-extrabold text-amber-950 mb-1.5">Tujuan Pembelajaran</h3>
+                                <p class="text-xs sm:text-sm text-amber-900/90 font-medium">
+                                    Kenali target belajar kosakata membantu Ibu untuk jenjang SD & SMP bersama Bu Atika.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t-2 border-amber-500/30 flex items-center justify-between font-fredoka font-bold text-amber-950 text-sm">
+                                <span>Buka Pos 01</span>
+                                <i class="fa-solid fa-circle-arrow-right text-lg"></i>
+                            </div>
+                        </div>
+
+                        <!-- POS 02 -->
+                        <div onclick="switchTab('materi')" class="pos-card-gold rounded-3xl p-6 cursor-pointer flex flex-col justify-between relative">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-white text-amber-900 font-fredoka font-extrabold text-sm px-3.5 py-1 rounded-full border-2 border-amber-500 shadow-sm">
+                                        POS 02
+                                    </span>
+                                    <span id="badge-pos-materi" class="text-xs font-bold bg-white/90 text-amber-800 px-2.5 py-1 rounded-full">
+                                        4 Bab Materi
+                                    </span>
+                                </div>
+                                <div class="w-16 h-16 rounded-2xl bg-white/90 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-md mb-4">
+                                    🔊
+                                </div>
+                                <h3 class="text-xl font-extrabold text-amber-950 mb-1.5">Materi & Suara</h3>
+                                <p class="text-xs sm:text-sm text-amber-900/90 font-medium">
+                                    Audio ringkasan, video belajar, serta 30 istilah & dialog keluarga berfitur suara native en-US.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t-2 border-amber-500/30 flex items-center justify-between font-fredoka font-bold text-amber-950 text-sm">
+                                <span>Buka Pos 02</span>
+                                <i class="fa-solid fa-circle-arrow-right text-lg"></i>
+                            </div>
+                        </div>
+
+                        <!-- POS 03 -->
+                        <div onclick="switchTab('flashcard')" class="pos-card-gold rounded-3xl p-6 cursor-pointer flex flex-col justify-between relative">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-white text-amber-900 font-fredoka font-extrabold text-sm px-3.5 py-1 rounded-full border-2 border-amber-500 shadow-sm">
+                                        POS 03
+                                    </span>
+                                    <span id="badge-pos-flashcard" class="text-xs font-bold bg-white/90 text-amber-800 px-2.5 py-1 rounded-full">
+                                        24+ Kartu
+                                    </span>
+                                </div>
+                                <div class="w-16 h-16 rounded-2xl bg-white/90 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-md mb-4">
+                                    🃏
+                                </div>
+                                <h3 class="text-xl font-extrabold text-amber-950 mb-1.5">Kartu Hafalan</h3>
+                                <p class="text-xs sm:text-sm text-amber-900/90 font-medium">
+                                    Latih daya ingatmu dengan 24 kartu bolak-balik interaktif (EN ↔ ID) dan pengucapan suara.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t-2 border-amber-500/30 flex items-center justify-between font-fredoka font-bold text-amber-950 text-sm">
+                                <span>Buka Pos 03</span>
+                                <i class="fa-solid fa-circle-arrow-right text-lg"></i>
+                            </div>
+                        </div>
+
+                        <!-- POS 04 -->
+                        <div onclick="switchTab('game')" class="pos-card-gold rounded-3xl p-6 cursor-pointer flex flex-col justify-between relative">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-white text-amber-900 font-fredoka font-extrabold text-sm px-3.5 py-1 rounded-full border-2 border-amber-500 shadow-sm">
+                                        POS 04
+                                    </span>
+                                    <span id="badge-pos-game" class="text-xs font-bold bg-white/90 text-amber-800 px-2.5 py-1 rounded-full">
+                                        25 Soal Balap
+                                    </span>
+                                </div>
+                                <div class="w-16 h-16 rounded-2xl bg-white/90 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-md mb-4">
+                                    🏁
+                                </div>
+                                <h3 class="text-xl font-extrabold text-amber-950 mb-1.5">Balap Mobil & Nilai</h3>
+                                <p class="text-xs sm:text-sm text-amber-900/90 font-medium">
+                                    Kendarai Mobil Keluarga Biru mengalahkan Monster Debu menuju Rumah Bersih & Berkilau!
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t-2 border-amber-500/30 flex items-center justify-between font-fredoka font-bold text-amber-950 text-sm">
+                                <span>Buka Pos 04</span>
+                                <i class="fa-solid fa-circle-arrow-right text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- VIEW 1: MODUL 1 - TUJUAN PEMBELAJARAN (01. TUJUAN)              -->
+            <!-- =============================================================== -->
+            <section id="view-tujuan" class="hidden space-y-6">
+                <div class="glass-panel-clear rounded-[2rem] border-4 border-amber-300 p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-amber-200 pb-5 mb-6">
+                        <div class="flex items-center gap-3">
+                            <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-yellow-400 border-2 border-amber-500 flex items-center justify-center text-3xl shadow">
+                                🎯
+                            </span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">POS 01 • Capaian Belajar</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Tujuan Pembelajaran</h2>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="readLearningObjectives()" class="btn-3d-gold px-5 py-3 rounded-2xl text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-volume-high text-lg"></i>
+                            <span>Bacakan Tujuan</span>
+                        </button>
+                    </div>
+
+                    <!-- 3 Poin Tujuan Pembelajaran -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+                        <!-- Poin 1 -->
+                        <div class="bg-gradient-to-b from-amber-50 to-yellow-100/80 border-3 border-amber-300 rounded-3xl p-6 shadow-md">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-400 text-amber-950 font-fredoka font-extrabold text-xl flex items-center justify-center border-2 border-white shadow mb-4">
+                                1
+                            </div>
+                            <h3 class="font-fredoka font-bold text-lg text-amber-950 mb-2">Kosakata Liburan di Rumah</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">
+                                Menguasai kosakata dan ungkapan bahasa Inggris seputar kegiatan membantu ibu membersihkan rumah, merapikan kamar, dan menyiapkan hidangan selama libur sekolah.
+                            </p>
+                        </div>
+
+                        <!-- Poin 2 -->
+                        <div class="bg-gradient-to-b from-sky-50 to-sky-100/80 border-3 border-sky-300 rounded-3xl p-6 shadow-md">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-400 text-white font-fredoka font-extrabold text-xl flex items-center justify-center border-2 border-white shadow mb-4">
+                                2
+                            </div>
+                            <h3 class="font-fredoka font-bold text-lg text-sky-950 mb-2">Peran SD & SMP yang Tepat</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">
+                                Mampu membedakan tugas dan gaya percakapan bahasa Inggris yang pas untuk anak jenjang SD (tugas ringan & arahan praktis) maupun anak jenjang SMP (kerja sama tim & inisiatif mandiri).
+                            </p>
+                        </div>
+
+                        <!-- Poin 3 -->
+                        <div class="bg-gradient-to-b from-emerald-50 to-emerald-100/80 border-3 border-emerald-300 rounded-3xl p-6 shadow-md">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-400 text-white font-fredoka font-extrabold text-xl flex items-center justify-center border-2 border-white shadow mb-4">
+                                3
+                            </div>
+                            <h3 class="font-fredoka font-bold text-lg text-emerald-950 mb-2">Percaya Diri & Tantangan Kuis</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">
+                                Siap mempraktikkan percakapan santai saat gotong royong di rumah secara percaya diri serta menyelesaikan tantangan kuis balap dengan skor terbaik.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Pesan Motivasi Karakter Pemandu Bu Atika -->
+                    <div class="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-4 border-amber-400 rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-5 shadow-lg">
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-amber-500 flex items-center justify-center text-4xl shrink-0 shadow">
+                            🧕
+                        </div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 bg-white/80 px-3 py-0.5 rounded-full">
+                                💬 Pesan Semangat Bu Atika
+                            </span>
+                            <p class="font-fredoka font-bold text-amber-950 text-base sm:text-lg mt-2 leading-snug">
+                                "Libur sekolah adalah waktu paling seru untuk meringankan pekerjaan Ibu di rumah! Yuk, kita pelajari kosakata bahasa Inggrisnya sambil bantu-bantu Ibu supaya rumah makin bersih, rapi, dan penuh tawa!"
+                            </p>
+                        </div>
+                        <button type="button" onclick="speakIndonesian('Libur sekolah adalah waktu paling seru untuk meringankan pekerjaan Ibu di rumah! Yuk, kita pelajari kosakata bahasa Inggrisnya sambil bantu-bantu Ibu supaya rumah makin bersih, rapi, dan penuh tawa!')" 
+                                class="btn-3d-gold px-4 py-2.5 rounded-2xl text-sm shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-play mr-1"></i> Dengar Pesan
+                        </button>
+                    </div>
+
+                    <div class="mt-6 flex justify-between items-center">
+                        <button type="button" onclick="switchTab('home')" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-sm cursor-pointer">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke Peta
+                        </button>
+                        <button type="button" onclick="switchTab('materi')" class="btn-3d-gold px-5 py-2.5 rounded-2xl text-sm cursor-pointer">
+                            Lanjut ke POS 02: Materi & Audio <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- VIEW 2: MODUL 2 - MATERI INTERAKTIF, AUDIO & VIDEO              -->
+            <!-- =============================================================== -->
+            <section id="view-materi" class="hidden space-y-6">
+                
+                <!-- Panel Multimedia: Audio Ringkasan & Video Pembelajaran -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Pemutar Audio Ringkasan Google Drive -->
+                    <div class="glass-panel-clear rounded-[2rem] border-4 border-amber-300 p-5 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-10 h-10 rounded-xl bg-amber-300 border-2 border-amber-500 flex items-center justify-center text-xl">🎧</span>
+                                    <div>
+                                        <h3 class="font-fredoka font-bold text-slate-900 text-base sm:text-lg">Audio Ringkasan Materi</h3>
+                                        <p class="text-xs text-slate-500">Dengarkan pengantar ringkasan dari Google Drive</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="toggleAudioBox()" id="btnToggleAudioBox" class="btn-3d-gold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                                    Sembunyikan Audio
+                                </button>
+                            </div>
+
+                            <div id="audioSummaryBox" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 mt-2">
+                                <iframe id="gdriveAudioFrame" 
+                                        src="https://drive.google.com/file/d/1ZGNBz5HFO6kLqrNgOYDbxlvqwwrk3N78/preview" 
+                                        class="w-full h-24 rounded-xl border border-amber-300 bg-white" 
+                                        allow="autoplay">
+                                </iframe>
+                                <p class="text-[11px] text-amber-800 mt-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Tips: Tekan tombol play pada pemutar di atas. BGM otomatis mengecil saat kamu memutar suara pelafalan!</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pemutar Video Pembelajaran Responsif 16:9 -->
+                    <div class="glass-panel-clear rounded-[2rem] border-4 border-amber-300 p-5 shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-10 h-10 rounded-xl bg-amber-300 border-2 border-amber-500 flex items-center justify-center text-xl">🎬</span>
+                                <div>
+                                    <h3 class="font-fredoka font-bold text-slate-900 text-base sm:text-lg">Video Pembelajaran</h3>
+                                    <p class="text-xs text-slate-500">Mendukung YouTube, Google Drive, & MP4</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="openVideoModal()" class="btn-3d-gold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                                    <i class="fa-solid fa-link mr-1"></i> Ganti Link Video
+                                </button>
+                                <button type="button" onclick="toggleVideoBox()" id="btnToggleVideoBox" class="btn-3d-gold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                                    Sembunyikan Video
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="videoPlayerBox" class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-amber-300 bg-amber-100 relative">
+                            <iframe id="learningVideoIframe" 
+                                    class="w-full h-full hidden" 
+                                    src="" 
+                                    title="Video Pembelajaran Membantu Ibu di Rumah" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                            </iframe>
+                            <video id="learningVideoNative" class="w-full h-full object-cover bg-black" controls autoplay loop muted playsinline poster="https://i.imgur.com/UKrr6Nb.gif">
+                                <source src="https://i.imgur.com/UKrr6Nb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar 4 Bab Materi Interaktif -->
+                <div class="glass-panel-clear rounded-[2rem] border-4 border-amber-300 p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">POS 02 • Eksplorasi Kosakata & Dialog</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Pilih Bab Materi Belajar</h2>
+                        </div>
+                        <span class="text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-full">
+                            Klik ikon 🔊 untuk mendengar pelafalan native English (en-US)
+                        </span>
+                    </div>
+
+                    <!-- Tab 4 Bab Berwarna Cerah Emas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                        <button type="button" onclick="selectChapter(0)" id="chap-btn-0" class="chapter-tab-btn btn-3d-gold active-tab p-3.5 rounded-2xl text-left flex items-center gap-3 cursor-pointer">
+                            <span class="text-2xl bg-white/90 w-10 h-10 rounded-xl flex items-center justify-center shrink-0">🛋️</span>
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase block opacity-80">Bab 1</span>
+                                <span class="text-xs sm:text-sm font-bold leading-tight block">Living Room & Bedroom</span>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectChapter(1)" id="chap-btn-1" class="chapter-tab-btn btn-3d-gold p-3.5 rounded-2xl text-left flex items-center gap-3 cursor-pointer">
+                            <span class="text-2xl bg-white/90 w-10 h-10 rounded-xl flex items-center justify-center shrink-0">🍳</span>
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase block opacity-80">Bab 2</span>
+                                <span class="text-xs sm:text-sm font-bold leading-tight block">Helping Mom in Kitchen</span>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectChapter(2)" id="chap-btn-2" class="chapter-tab-btn btn-3d-gold p-3.5 rounded-2xl text-left flex items-center gap-3 cursor-pointer">
+                            <span class="text-2xl bg-white/90 w-10 h-10 rounded-xl flex items-center justify-center shrink-0">🌱</span>
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase block opacity-80">Bab 3</span>
+                                <span class="text-xs sm:text-sm font-bold leading-tight block">Laundry & Outdoor Chores</span>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectChapter(3)" id="chap-btn-3" class="chapter-tab-btn btn-3d-gold p-3.5 rounded-2xl text-left flex items-center gap-3 cursor-pointer">
+                            <span class="text-2xl bg-white/90 w-10 h-10 rounded-xl flex items-center justify-center shrink-0">💬</span>
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase block opacity-80">Bab 4</span>
+                                <span class="text-xs sm:text-sm font-bold leading-tight block">Holiday Dialogues</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Konten Bab Aktif -->
+                    <div id="chapterContentContainer" class="space-y-5">
+                        <!-- Diisi secara dinamis oleh JavaScript -->
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t-2 border-amber-200 flex flex-wrap justify-between items-center gap-3">
+                        <button type="button" onclick="switchTab('tujuan')" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-sm cursor-pointer">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> POS 01: Tujuan
+                        </button>
+                        <button type="button" onclick="switchTab('flashcard')" class="btn-3d-gold px-5 py-2.5 rounded-2xl text-sm cursor-pointer">
+                            Lanjut ke POS 03: Kartu Hafalan <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- VIEW 3: MODUL 3 - KARTU HAFALAN AKTIF (03. KARTU HAFALAN)       -->
+            <!-- =============================================================== -->
+            <section id="view-flashcard" class="hidden space-y-6">
+                <div class="glass-panel-clear rounded-[2rem] border-4 border-amber-300 p-6 sm:p-8 shadow-xl">
+                    <!-- Header Modul 3 -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-amber-200 pb-5 mb-6">
+                        <div class="flex items-center gap-3">
+                            <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-yellow-400 border-2 border-amber-500 flex items-center justify-center text-3xl shadow">
+                                🃏
+                            </span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">POS 03 • Latihan Daya Ingat</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kartu Hafalan Aktif (24 Kartu)</h2>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol Mode Tukar Arah & Filter -->
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="toggleFlashcardDirection()" id="btnFlipDirection" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-repeat"></i>
+                                <span id="flashcardDirectionText">Mode: EN → ID</span>
+                            </button>
+                            <button type="button" onclick="shuffleFlashcards()" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-shuffle"></i>
+                                <span>Acak Kartu</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Statistik Hafalan -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-6 max-w-2xl mx-auto">
+                        <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl p-3 text-center">
+                            <span class="text-xs font-bold text-amber-800 block">Kartu Ke-</span>
+                            <span id="fcCounterText" class="font-fredoka font-extrabold text-xl sm:text-2xl text-amber-950">1 / 24</span>
+                        </div>
+                        <div class="bg-emerald-100 border-2 border-emerald-300 rounded-2xl p-3 text-center">
+                            <span class="text-xs font-bold text-emerald-800 block">Sudah Hafal</span>
+                            <span id="fcMasteredCount" class="font-fredoka font-extrabold text-xl sm:text-2xl text-emerald-900">0</span>
+                        </div>
+                        <div class="bg-sky-100 border-2 border-sky-300 rounded-2xl p-3 text-center">
+                            <span class="text-xs font-bold text-sky-800 block">Perlu Diulang</span>
+                            <span id="fcReviewCount" class="font-fredoka font-extrabold text-xl sm:text-2xl text-sky-900">24</span>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Bolak-Balik 3D (Flip Card) -->
+                    <div class="max-w-xl mx-auto perspective-1000 h-80 sm:h-88 mb-6">
+                        <div id="flashcardInner" onclick="flipCurrentCard()" class="flip-card-inner cursor-pointer">
+                            <!-- Sisi Depan -->
+                            <div class="flip-card-front bg-gradient-to-br from-amber-300 via-yellow-200 to-amber-400 border-4 border-white shadow-2xl p-6 sm:p-8 flex flex-col justify-between items-center text-center">
+                                <div class="w-full flex items-center justify-between">
+                                    <span id="fcCategoryBadge" class="bg-white/90 text-amber-900 text-xs font-bold px-3 py-1 rounded-full border border-amber-400">
+                                        Bab 1: Living Room
+                                    </span>
+                                    <span id="fcStatusBadge" class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">
+                                        Belum Hafal
+                                    </span>
+                                </div>
+
+                                <div class="my-auto space-y-3">
+                                    <div id="fcEmoji" class="text-5xl sm:text-6xl drop-shadow">🛏️</div>
+                                    <p id="fcFrontLabel" class="text-xs font-bold uppercase tracking-widest text-amber-800">Bahasa Inggris</p>
+                                    <h3 id="fcFrontText" class="text-2xl sm:text-4xl font-extrabold text-slate-900 font-fredoka">
+                                        Make the bed
+                                    </h3>
+                                    <p id="fcHintDisplay" class="hidden text-xs sm:text-sm font-semibold text-amber-950 bg-white/80 px-3 py-1.5 rounded-xl border border-amber-400">
+                                        Petunjuk: ...
+                                    </p>
+                                </div>
+
+                                <div class="text-xs font-bold text-amber-950/80 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hand-pointer"></i> Klik kartu untuk membalik jawaban
+                                </div>
+                            </div>
+
+                            <!-- Sisi Belakang -->
+                            <div class="flip-card-back bg-gradient-to-br from-sky-300 via-sky-200 to-amber-200 border-4 border-white shadow-2xl p-6 sm:p-8 flex flex-col justify-between items-center text-center">
+                                <div class="w-full flex items-center justify-between">
+                                    <span class="bg-white/90 text-sky-900 text-xs font-bold px-3 py-1 rounded-full border border-sky-400">
+                                        Arti & Contoh Kalimat
+                                    </span>
+                                    <span class="text-2xl">✨</span>
+                                </div>
+
+                                <div class="my-auto space-y-3">
+                                    <p id="fcBackLabel" class="text-xs font-bold uppercase tracking-widest text-sky-900">Arti Bahasa Indonesia</p>
+                                    <h3 id="fcBackText" class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-fredoka">
+                                        Merapikan tempat tidur
+                                    </h3>
+                                    <div class="bg-white/90 p-3.5 rounded-2xl border-2 border-amber-300 text-xs sm:text-sm text-slate-700 italic">
+                                        "<span id="fcExampleText">First thing in the morning during holidays, please make your bed.</span>"
+                                    </div>
+                                </div>
+
+                                <div class="text-xs font-bold text-sky-950/80">
+                                    <i class="fa-solid fa-rotate-left"></i> Klik lagi untuk kembali ke depan
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Baris Tombol Aksi Kartu Hafalan (Semua Cerah Kartun 3D) -->
+                    <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="prevFlashcard()" class="btn-3d-gold px-4 py-3 rounded-2xl text-sm cursor-pointer">
+                            <i class="fa-solid fa-chevron-left"></i> Sebelumnya
+                        </button>
+
+                        <button type="button" onclick="showFlashcardHint()" class="btn-3d-gold px-4 py-3 rounded-2xl text-sm flex items-center gap-2 cursor-pointer">
+                            <span>💡</span> <span>Petunjuk</span>
+                        </button>
+
+                        <button type="button" onclick="speakCurrentFlashcard()" class="btn-3d-gold px-4 py-3 rounded-2xl text-sm flex items-center gap-2 cursor-pointer">
+                            <span>🔊</span> <span>Suara</span>
+                        </button>
+
+                        <button type="button" onclick="markFlashcard(false)" class="btn-3d-gold px-4 py-3 rounded-2xl text-sm flex items-center gap-2 cursor-pointer">
+                            <span>🔄</span> <span>Ulangi Nanti</span>
+                        </button>
+
+                        <button type="button" onclick="markFlashcard(true)" class="btn-3d-emerald px-5 py-3 rounded-2xl text-sm flex items-center gap-2 cursor-pointer">
+                            <span>✅</span> <span>Sudah Hafal!</span>
+                        </button>
+
+                        <button type="button" onclick="nextFlashcard()" class="btn-3d-gold px-4 py-3 rounded-2xl text-sm cursor-pointer">
+                            Berikutnya <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t-2 border-amber-200 flex flex-wrap justify-between items-center gap-3">
+                        <button type="button" onclick="switchTab('materi')" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-sm cursor-pointer">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> POS 02: Materi & Audio
+                        </button>
+                        <button type="button" onclick="switchTab('game')" class="btn-3d-gold px-5 py-2.5 rounded-2xl text-sm cursor-pointer">
+                            Lanjut ke POS 04: Game Balap & Nilai <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- VIEW 4: MODUL 4 - GAME BALAP & REKAP NILAI (04. GAME BALAP)     -->
+            <!-- =============================================================== -->
+            <section id="view-game" class="hidden space-y-6">
+                
+                <!-- Arena Balapan Kanvas HTML5 -->
+                <div class="glass-panel-clear rounded-[2rem] border-4 border-amber-300 p-5 sm:p-6 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-yellow-400 border-2 border-amber-500 flex items-center justify-center text-2xl shadow">
+                                🏁
+                            </span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">POS 04 • Grand Prix Kebersihan Rumah</span>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Blue Family Car vs Messy Dust Truck</h2>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol Mode Game & Suara Mesin -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btnModeSantai" onclick="setGameMode('Santai')" class="btn-3d-gold active-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+                                🐢 Mode Santai
+                            </button>
+                            <button type="button" id="btnModeNgebut" onclick="setGameMode('Ngebut')" class="btn-3d-gold px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+                                🚀 Mode Ngebut
+                            </button>
+                            <button type="button" id="btnEngineSound" onclick="toggleEngineAudio()" class="btn-3d-gold px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+                                🏎️ Suara Mesin: ON
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- HUD Skor, Streak Turbo & Timer -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                        <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl px-4 py-2 flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-900">Skor Balap</span>
+                            <span id="hudScore" class="font-fredoka font-extrabold text-xl text-amber-950">0</span>
+                        </div>
+                        <div class="bg-sky-100 border-2 border-sky-300 rounded-2xl px-4 py-2 flex items-center justify-between">
+                            <span class="text-xs font-bold text-sky-900">Soal Ke-</span>
+                            <span id="hudQuestionNum" class="font-fredoka font-extrabold text-xl text-sky-950">0 / 25</span>
+                        </div>
+                        <div class="bg-orange-100 border-2 border-orange-300 rounded-2xl px-4 py-2 flex items-center justify-between">
+                            <span class="text-xs font-bold text-orange-900">Combo Turbo</span>
+                            <span id="hudStreak" class="font-fredoka font-extrabold text-xl text-orange-600">0 🔥</span>
+                        </div>
+                        <div class="bg-emerald-100 border-2 border-emerald-300 rounded-2xl px-4 py-2 flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-900">Waktu</span>
+                            <span id="hudTimer" class="font-fredoka font-extrabold text-xl text-emerald-950">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Kanvas Lintasan Balap -->
+                    <div class="relative rounded-3xl overflow-hidden border-4 border-amber-400 shadow-inner bg-sky-200">
+                        <canvas id="raceCanvas"></canvas>
+
+                        <!-- Overlay Start / Selesai Game -->
+                        <div id="raceOverlay" class="absolute inset-0 bg-amber-950/55 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                            <div class="bg-white/95 border-4 border-amber-300 rounded-3xl p-6 max-w-md shadow-2xl">
+                                <div id="overlayEmoji" class="text-5xl mb-2">🚙💨</div>
+                                <h3 id="overlayTitle" class="font-fredoka font-extrabold text-2xl text-slate-900 mb-2">
+                                    Siap Balapan Membantu Ibu?
+                                </h3>
+                                <p id="overlayDesc" class="text-xs sm:text-sm text-slate-600 mb-5">
+                                    Jawab 25 soal bahasa Inggris dengan tepat untuk melajukan <strong>Mobil Keluarga Biru</strong> dan kalahkan <strong>Truk Monster Debu</strong> menuju Rumah Bersih & Berkilau! Jawab benar 3x beruntun untuk mengaktifkan <strong>MODE TURBO</strong>!
+                                </p>
+                                <button type="button" onclick="startRaceGame()" class="btn-3d-gold w-full py-3.5 px-6 rounded-2xl text-lg cursor-pointer">
+                                    <i class="fa-solid fa-flag-checkered mr-2"></i> MULAI BALAPAN SEKARANG!
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Area Pertanyaan Pilihan Ganda (A, B, C, D) -->
+                    <div id="quizQuestionBox" class="hidden mt-5 bg-gradient-to-b from-amber-50 to-yellow-100/80 border-3 border-amber-300 rounded-3xl p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span id="qCategoryBadge" class="bg-amber-300 text-amber-950 text-xs font-bold px-3 py-1 rounded-full">
+                                Kategori Soal
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="speakCurrentQuestion()" class="btn-3d-gold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                                    🔊 Dengar Soal
+                                </button>
+                                <button type="button" onclick="useQuizHint()" id="btnQuizHint" class="btn-3d-gold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                                    💡 Bantuan (Hint)
+                                </button>
+                            </div>
+                        </div>
+
+                        <h3 id="qText" class="font-fredoka font-bold text-lg sm:text-xl text-slate-900 mb-2">
+                            Pertanyaan akan muncul di sini...
+                        </h3>
+
+                        <p id="qHintBox" class="hidden text-xs sm:text-sm font-semibold text-amber-950 bg-white border-2 border-amber-400 px-3.5 py-2 rounded-xl mb-4">
+                            💡 Petunjuk Bu Atika: ...
+                        </p>
+
+                        <!-- Pilihan Jawaban A, B, C, D -->
+                        <div id="qOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                            <!-- Diisi dinamis -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Papan Peringkat Top 5 & Rekapitulasi Nilai Excel / Google Sheet -->
+                <div class="glass-panel-clear rounded-[2rem] border-4 border-amber-300 p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-amber-200 pb-4 mb-5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-12 h-12 rounded-2xl bg-amber-300 border-2 border-amber-500 flex items-center justify-center text-2xl shadow">
+                                🏆
+                            </span>
+                            <div>
+                                <h3 class="font-fredoka font-extrabold text-xl sm:text-2xl text-slate-900">Papan Peringkat Top 5 & Rekap Nilai</h3>
+                                <p class="text-xs text-slate-600">Otomatis diurutkan berdasarkan Skor dan Akurasi tertinggi</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="exportLeaderboardCSV()" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-file-excel text-emerald-800"></i>
+                                <span>Unduh Excel (.CSV)</span>
+                            </button>
+                            <button type="button" onclick="openSpreadsheetModal()" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-table text-sky-800"></i>
+                                <span>Link Google Spreadsheet</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border-2 border-amber-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-amber-300 to-yellow-200 text-amber-950 font-fredoka text-xs sm:text-sm">
+                                    <th class="p-3.5">Peringkat</th>
+                                    <th class="p-3.5">Nama Peserta</th>
+                                    <th class="p-3.5">Kelas / Kelompok</th>
+                                    <th class="p-3.5">Skor</th>
+                                    <th class="p-3.5">Akurasi %</th>
+                                    <th class="p-3.5">Mode</th>
+                                    <th class="p-3.5">Status</th>
+                                    <th class="p-3.5">Waktu</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboardTableBody" class="divide-y divide-amber-100 text-xs sm:text-sm bg-white">
+                                <!-- Diisi dinamis -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER CERAH -->
+        <footer class="bg-white/90 backdrop-blur-md border-t-4 border-amber-300 py-4 px-6 mt-auto">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 font-medium">
+                <span>🏡 <strong>Holiday Helpers: Helping Mom at Home</strong> — Bersama Bu Atika</span>
+                <span>Multimedia Pembelajaran Interaktif Bahasa Inggris Keluarga (SD & SMP)</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: GANTI LINK VIDEO PEMBELAJARAN                                -->
+    <!-- ===================================================================== -->
+    <div id="videoConfigModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-amber-300 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-fredoka font-extrabold text-xl text-slate-900">🎬 Ganti Link Video Pembelajaran</h3>
+                <button type="button" onclick="closeVideoModal()" class="w-9 h-9 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 mb-3">
+                Tempelkan tautan video dari <strong>YouTube</strong>, <strong>Google Drive</strong> (otomatis diubah ke <code>/preview</code>), atau file langsung <strong>.mp4</strong>:
+            </p>
+            <input type="url" id="customVideoUrlInput" placeholder="https://www.youtube.com/watch?v=... atau https://drive.google.com/file/d/.../view"
+                   class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 focus:outline-none focus:border-amber-500 text-sm mb-4">
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeVideoModal()" class="btn-3d-gold px-4 py-2 rounded-xl text-sm cursor-pointer">Batal</button>
+                <button type="button" onclick="applyCustomVideoUrl()" class="btn-3d-emerald px-5 py-2 rounded-xl text-sm cursor-pointer">Terapkan Video</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: KONFIGURASI GOOGLE SPREADSHEET WEBHOOK                       -->
+    <!-- ===================================================================== -->
+    <div id="spreadsheetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-amber-300 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-fredoka font-extrabold text-xl text-slate-900">📊 Konfigurasi Google Spreadsheet</h3>
+                <button type="button" onclick="closeSpreadsheetModal()" class="w-9 h-9 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 mb-3">
+                Masukkan URL Web App Google Apps Script (Webhook) agar rekap nilai peserta otomatis terkirim ke Google Spreadsheet guru saat balapan selesai:
+            </p>
+            <input type="url" id="spreadsheetWebhookInput" placeholder="https://script.google.com/macros/s/.../exec"
+                   class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 focus:outline-none focus:border-amber-500 text-sm mb-4">
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeSpreadsheetModal()" class="btn-3d-gold px-4 py-2 rounded-xl text-sm cursor-pointer">Tutup</button>
+                <button type="button" onclick="saveSpreadsheetWebhook()" class="btn-3d-emerald px-5 py-2 rounded-xl text-sm cursor-pointer">Simpan Webhook</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT UTUH: DATA, AUDIO AUTO-DUCKING, SPEECH, FLASHCARD & GAME   -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ===================================================================
+           1. DATA KURIKULUM LENGKAP (4 BAB MATERI, 24+ FLASHCARD, 25 SOAL)
+           =================================================================== */
+        const CHAPTERS_DATA = [
+            {
+                id: 0,
+                title: "Bab 1: Tidying Up the Living Room & Bedroom",
+                subtitle: "Merapikan Ruang Keluarga & Kamar Tidur",
+                tip: "Berikan tugas ringan yang menyenangkan untuk anak SD (seperti merapikan mainan dan bantal), serta tanggung jawab menyapu dan mengepel untuk anak SMP.",
+                isDialogue: false,
+                items: [
+                    { emoji: "🛏️", en: "Make the bed", id: "Merapikan tempat tidur", ex: "First thing in the morning during holidays, please make your bed." },
+                    { emoji: "🧹", en: "Sweep the floor", id: "Menyapu lantai", ex: "Can you help Mom sweep the living room floor?" },
+                    { emoji: "🪣", en: "Mop the floor", id: "Mengepel lantai", ex: "After sweeping, let’s mop the floor so it smells fresh." },
+                    { emoji: "🧽", en: "Wipe the dust", id: "Mengelap debu", ex: "Please wipe the dust off the bookshelf and TV table." },
+                    { emoji: "🧸", en: "Put away toys", id: "Merapikan / menyimpan kembali mainan", ex: "Kiddos, don’t forget to put away your toys in the box." },
+                    { emoji: "👕", en: "Fold the clothes", id: "Melipat pakaian", ex: "Let’s sit together and fold the clean clothes." },
+                    { emoji: "🗑️", en: "Take out the trash", id: "Membuang sampah", ex: "The bin is full. Could you take out the trash, please?" },
+                    { emoji: "✨", en: "Neat and tidy", id: "Rapi dan bersih", ex: "Wow, the living room looks so neat and tidy now!" }
+                ]
+            },
+            {
+                id: 1,
+                title: "Bab 2: Helping Mom in the Kitchen",
+                subtitle: "Membantu Ibu di Dapur",
+                tip: "Libatkan anak SD untuk mencuci buah atau menata meja makan, dan ajak anak SMP membantu memotong bahan sederhana serta mencuci peralatan masak.",
+                isDialogue: false,
+                items: [
+                    { emoji: "🍽️", en: "Wash the dishes", id: "Mencuci piring", ex: "Let’s wash the dishes right after breakfast so the sink stays clean." },
+                    { emoji: "🥄", en: "Set the table", id: "Menata meja makan", ex: "Dinner is almost ready! Can you set the table with plates and spoons?" },
+                    { emoji: "🍌", en: "Peel the fruit", id: "Mengupas buah", ex: "Help Mom peel the bananas and slice the papaya for dessert." },
+                    { emoji: "🍲", en: "Stir the soup", id: "Mengaduk sup / masakan", ex: "Be careful, stir the soup slowly while I grab the salt." },
+                    { emoji: "🧴", en: "Wipe the counter", id: "Mengelap meja dapur", ex: "Please wipe the kitchen counter after we finish cooking." },
+                    { emoji: "📝", en: "Grocery list", id: "Daftar belanjaan", ex: "Help me write a grocery list before we go to the market." },
+                    { emoji: "💧", en: "Refill the water", id: "Mengisi ulang air minum", ex: "Could you refill the water pitcher on the dining table?" },
+                    { emoji: "😋", en: "Delicious meal", id: "Hidangan lezat", ex: "Cooking together makes every meal taste more delicious!" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Bab 3: Laundry, Plants & Outdoor Chores",
+                subtitle: "Mencuci, Menyiram Tanaman & Halaman",
+                tip: "Manfaatkan waktu pagi saat liburan untuk beraktivitas di luar ruangan bersama anak-anak agar tetap sehat dan ceria.",
+                isDialogue: false,
+                items: [
+                    { emoji: "🪴", en: "Water the plants", id: "Menyiram tanaman", ex: "Every morning during the break, it’s your turn to water the plants." },
+                    { emoji: "👚", en: "Hang out the laundry", id: "Menjemur pakaian", ex: "The sun is bright! Let’s hang out the laundry in the backyard." },
+                    { emoji: "🧺", en: "Sort the clothes", id: "Memilah pakaian", ex: "Please sort the white clothes from the colored ones before washing." },
+                    { emoji: "🍂", en: "Sweep the yard", id: "Menyapu halaman", ex: "Dry leaves are everywhere. Let’s sweep the front yard together." },
+                    { emoji: "🐠", en: "Feed the pet", id: "Memberi makan hewan peliharaan", ex: "Don’t forget to feed the fish and give them clean water." },
+                    { emoji: "🌿", en: "Pull the weeds", id: "Mencabut rumput liar", ex: "Let’s pull the weeds in the garden before it gets too hot." },
+                    { emoji: "🤝", en: "Lend a hand", id: "Memberikan bantuan / mengulurkan tangan", ex: "Thank you for always being ready to lend a hand at home." },
+                    { emoji: "🏆", en: "Teamwork", id: "Kerja sama tim", ex: "Great teamwork, boys! We finished all the chores in one hour." }
+                ]
+            },
+            {
+                id: 3,
+                title: "Bab 4: Natural Parent-Kids Holiday Dialogues",
+                subtitle: "Contoh Percakapan Ibu dengan Anak SD & SMP Saat Liburan",
+                tip: "Latih intonasi yang ceria, penuh semangat, dan apresiatif saat membacakan dialog kerja sama di rumah ini.",
+                isDialogue: true,
+                items: [
+                    { emoji: "☀️", context: "1. Mengajak kerja bakti pagi", en: "Good morning, boys! Since it’s school holiday, let’s clean the house together.", id: "Selamat pagi, anak-anak! Karena sedang libur sekolah, ayo kita bersihkan rumah bersama-sama." },
+                    { emoji: "🧑‍🎓", context: "2. Memberi tugas ke kakak (SMP)", en: "Big brother, could you sweep and mop the living room floor?", id: "Kakak, bisakah kamu menyapu dan mengepel lantai ruang keluarga?" },
+                    { emoji: "🧒", context: "3. Memberi tugas ke adik (SD)", en: "Little brother, your mission is to put away the toys and wipe the table.", id: "Adik, misimu adalah merapikan mainan dan mengelap meja." },
+                    { emoji: "🍽️", context: "4. Meminta bantuan di dapur", en: "I’m making snacks for us. Who wants to wash the dishes and set the table?", id: "Ibu sedang membuat camilan untuk kita. Siapa yang mau mencuci piring dan menata meja?" },
+                    { emoji: "💖", context: "5. Mengapresiasi kerja sama kakak-adik", en: "You two make a great team! Thank you for helping Mom today.", id: "Kalian berdua tim yang hebat! Terima kasih sudah membantu Ibu hari ini." },
+                    { emoji: "🧃", context: "6. Mengajak istirahat setelah selesai", en: "All chores are done! Wash your hands and let’s enjoy cold juice together.", id: "Semua pekerjaan rumah sudah selesai! Cuci tangan kalian dan mari nikmati jus dingin bersama." }
+                ]
+            }
+        ];
+
+        // 24 Kartu Hafalan (diambil dari Bab 1, Bab 2, dan Bab 3)
+        let flashcardsDeck = [];
+        CHAPTERS_DATA.slice(0, 3).forEach((chap, cIdx) => {
+            chap.items.forEach((item, iIdx) => {
+                flashcardsDeck.push({
+                    id: `fc-${cIdx}-${iIdx}`,
+                    category: `Bab ${cIdx + 1}: ${chap.subtitle}`,
+                    emoji: item.emoji,
+                    en: item.en,
+                    idText: item.id,
+                    example: item.ex,
+                    mastered: false
+                });
+            });
+        });
+
+        // 25 Soal Pilihan Ganda (A, B, C, D) untuk Modul 4 Game Balap
+        const QUIZ_BANK = [
+            { cat: "Bab 1 • Kosakata", q: "Apa arti ungkapan 'Make the bed' saat pagi hari di masa libur sekolah?", opts: ["Merapikan tempat tidur", "Mencuci piring kotor", "Menyiram tanaman hias", "Membuang sampah dapur"], ans: 0, hint: "Dilakukan segera setelah bangun tidur di kamar." },
+            { cat: "Bab 1 • Kosakata", q: "Ibu berkata: 'Can you help Mom sweep the living room floor?' Apa tugas yang diminta Ibu?", opts: ["Mengepel lantai dapur", "Menyapu lantai ruang keluarga", "Melipat pakaian bersih", "Mengelap debu rak buku"], ans: 1, hint: "Kata kuncinya adalah 'sweep' menggunakan sapu." },
+            { cat: "Bab 1 • Kosakata", q: "Setelah menyapu lantai, kita melanjutkan dengan 'Mop the floor' yang artinya...", opts: ["Mengelap kaca", "Menyapu halaman", "Mengepel lantai", "Merapikan mainan"], ans: 2, hint: "Menggunakan kain pel dan air pewangi lantai." },
+            { cat: "Bab 1 • Kosakata", q: "Bahasa Inggris dari 'Mengelap debu' di rak buku dan meja TV adalah...", opts: ["Wipe the dust", "Wash the dishes", "Water the plants", "Pull the weeds"], ans: 0, hint: "Kata kerjanya 'wipe' dan bendanya 'dust'." },
+            { cat: "Bab 1 • Tugas Anak SD", q: "'Kiddos, don’t forget to put away your toys in the box.' Tugas ringan untuk anak SD ini berarti...", opts: ["Membeli mainan baru", "Merapikan mainan ke dalam kotak", "Mencuci mainan di kamar mandi", "Membuang kotak mainan"], ans: 1, hint: "'Put away' berarti menyimpan kembali ke tempatnya." },
+            { cat: "Bab 1 • Kosakata", q: "Jika tempat sampah sudah penuh, Ibu meminta kita untuk 'Take out the trash', yaitu...", opts: ["Memilah pakaian", "Menata meja makan", "Membuang sampah", "Mengisi ulang air"], ans: 2, hint: "'Trash' artinya sampah." },
+            { cat: "Bab 1 • Ungkapan", q: "'Wow, the living room looks so neat and tidy now!' Arti 'neat and tidy' adalah...", opts: ["Kotor dan berantakan", "Luas dan terang", "Harum dan sejuk", "Rapi dan bersih"], ans: 3, hint: "Pujian Ibu ketika ruangan sudah selesai dibersihkan." },
+            { cat: "Bab 2 • Dapur", q: "Setelah sarapan pagi, kita membantu Ibu 'Wash the dishes' agar bak cuci tetap bersih. Artinya...", opts: ["Mencuci piring", "Mengupas buah", "Mengaduk sup", "Menulis daftar belanja"], ans: 0, hint: "'Dishes' berarti piring dan peralatan makan." },
+            { cat: "Bab 2 • Tugas Anak SD", q: "'Dinner is almost ready! Can you set the table with plates and spoons?' Apa arti 'Set the table'?", opts: ["Mengelap meja dapur", "Menata meja makan", "Membuat daftar belanja", "Mengisi ulang air"], ans: 1, hint: "Menyiapkan piring dan sendok sebelum makan malam." },
+            { cat: "Bab 2 • Dapur", q: "Ibu meminta bantuan untuk pencuci mulut: 'Help Mom peel the bananas.' Arti 'Peel the fruit' adalah...", opts: ["Membeli buah di pasar", "Mencuci buah-buahan", "Mengupas buah", "Memakan buah pisang"], ans: 2, hint: "Membuka kulit buah pisang atau pepaya." },
+            { cat: "Bab 2 • Dapur", q: "'Be careful, stir the soup slowly while I grab the salt.' Kata 'Stir the soup' berarti...", opts: ["Memanaskan air", "Menyajikan sup", "Mencicipi garam", "Mengaduk sup"], ans: 3, hint: "Menggerakkan sendok sayur di dalam panci sup." },
+            { cat: "Bab 2 • Dapur", q: "Bahasa Inggris dari 'Mengelap meja dapur' setelah selesai memasak adalah...", opts: ["Wipe the counter", "Sweep the yard", "Make the bed", "Fold the clothes"], ans: 0, hint: "Meja dapur dalam bahasa Inggris disebut 'kitchen counter'." },
+            { cat: "Bab 2 • Dapur", q: "Sebelum pergi ke pasar bersama Ibu, kita membantu menulis 'Grocery list' yang artinya...", opts: ["Resep masakan baru", "Daftar belanjaan", "Jadwal piket rumah", "Catatan uang saku"], ans: 1, hint: "Catatan barang-barang kebutuhan dapur yang akan dibeli." },
+            { cat: "Bab 2 • Dapur", q: "'Could you refill the water pitcher on the dining table?' Arti 'Refill the water' adalah...", opts: ["Membuang air kotor", "Merebus air minum", "Mengisi ulang air minum", "Menyiram air ke tanaman"], ans: 2, hint: "'Re-fill' berarti mengisi kembali teko air yang kosong." },
+            { cat: "Bab 3 • Halaman", q: "Setiap pagi selama liburan sekolah, tugas menyiram tanaman disebut...", opts: ["Pull the weeds", "Sweep the yard", "Feed the pet", "Water the plants"], ans: 3, hint: "'Plants' adalah tanaman." },
+            { cat: "Bab 3 • Mencuci", q: "'The sun is bright! Let’s hang out the laundry in the backyard.' Arti 'Hang out the laundry' adalah...", opts: ["Menjemur pakaian", "Melipat pakaian", "Memilah pakaian", "Menyetrika baju"], ans: 0, hint: "Dilakukan di halaman belakang saat matahari bersinar cerah." },
+            { cat: "Bab 3 • Mencuci", q: "Memisahkan pakaian putih dari pakaian berwarna sebelum dicuci dalam bahasa Inggris disebut...", opts: ["Fold the clothes", "Sort the clothes", "Wash the dishes", "Take out the trash"], ans: 1, hint: "'Sort' berarti memilah atau mengelompokkan." },
+            { cat: "Bab 3 • Halaman", q: "Daun kering berserakan di halaman depan. Kita perlu melakukan 'Sweep the yard' yang berarti...", opts: ["Mencabut rumput liar", "Menyiram tanaman", "Menyapu halaman", "Memberi makan ikan"], ans: 2, hint: "'Yard' adalah halaman rumah." },
+            { cat: "Bab 3 • Hewan", q: "'Don’t forget to feed the fish and give them clean water.' Ungkapan 'Feed the pet' berarti...", opts: ["Membersihkan kandang", "Memandikan hewan", "Mengajak jalan-jalan", "Memberi makan hewan peliharaan"], ans: 3, hint: "'Feed' berasal dari kata 'food' (makanan)." },
+            { cat: "Bab 3 • Taman", q: "Bahasa Inggris dari 'Mencabut rumput liar' di taman sebelum cuaca terlalu panas adalah...", opts: ["Pull the weeds", "Water the plants", "Wipe the dust", "Lend a hand"], ans: 0, hint: "'Weeds' adalah rumput liar / gulma." },
+            { cat: "Bab 3 • Nilai Karakter", q: "'Thank you for always being ready to lend a hand at home.' Apa makna idiom 'Lend a hand'?", opts: ["Meminjamkan barang", "Memberikan bantuan / mengulurkan tangan", "Melambaikan tangan", "Mencuci tangan bersih"], ans: 1, hint: "Ungkapan ramah yang berarti siap membantu." },
+            { cat: "Bab 3 • Nilai Karakter", q: "'Great teamwork, boys! We finished all the chores in one hour.' Kata 'Teamwork' berarti...", opts: ["Pekerjaan individu", "Perlombaan cepat", "Kerja sama tim", "Waktu istirahat"], ans: 2, hint: "'Team' (tim) + 'Work' (kerja)." },
+            { cat: "Bab 4 • Dialog SD vs SMP", q: "Dalam percakapan keluarga, tugas manakah yang paling tepat diberikan Ibu kepada kakak (jenjang SMP)?", opts: ["Put away the toys in the box", "Peel the bananas", "Water one small flower", "Sweep and mop the living room floor"], ans: 3, hint: "Anak SMP memiliki tanggung jawab lebih besar seperti menyapu dan mengepel." },
+            { cat: "Bab 4 • Dialog Ibu & Anak", q: "Lengkapi dialog Ibu: 'Little brother, your mission is to ___ the toys and wipe the table.'", opts: ["put away", "stir", "cook", "boil"], ans: 0, hint: "Misi adik SD adalah merapikan mainan kembali ke tempatnya." },
+            { cat: "Bab 4 • Dialog Apresiasi", q: "Setelah semua tugas selesai, Ibu berkata: 'All chores are done! Wash your hands and let’s enjoy ___ together.'", opts: ["dirty floor", "cold juice", "trash bin", "wet laundry"], ans: 1, hint: "Minuman segar yang dinikmati bersama setelah lelah bergotong royong." }
+        ];
+
+        /* ===================================================================
+           2. STATE APLIKASI & PENYIMPANAN PROGRES
+           =================================================================== */
+        let appState = {
+            studentName: "",
+            studentClass: "",
+            teacherVoiceOn: true,
+            bgmOn: true,
+            bgmVolume: 0.55,
+            sfxVolume: 0.25,
+            isDucking: false,
+            visitedTabs: { home: true, tujuan: false, materi: false, flashcard: false, game: false },
+            activeChapter: 0,
+            fcIndex: 0,
+            fcReverse: false, // false = EN -> ID, true = ID -> EN
+            gameMode: "Santai",
+            engineSoundOn: true,
+            spreadsheetWebhook: localStorage.getItem("hh_spreadsheet_webhook") || ""
+        };
+
+        // Leaderboard awal (dengan data contoh inspiratif + data siswa)
+        let leaderboardData = JSON.parse(localStorage.getItem("hh_leaderboard")) || [
+            { name: "Aisyah Zahra", class: "Kelas 7 SMP", score: 240, accuracy: 96, mode: "Ngebut", status: "Menang 🏆", time: "01:45" },
+            { name: "Raka Pratama", class: "Kelas 5 SD", score: 220, accuracy: 92, mode: "Santai", status: "Menang 🏆", time: "02:10" },
+            { name: "Nadia Putri", class: "Kelas 8 SMP", score: 200, accuracy: 88, mode: "Ngebut", status: "Menang 🏆", time: "01:58" }
+        ];
+
+        /* ===================================================================
+           3. SISTEM AUDIO CERDAS: BGM TONE.JS + AUTO-DUCKING + WEB SPEECH API
+           =================================================================== */
+        let bgmLoop = null;
+        let bgmSynth = null;
+        let bgmInitialized = false;
+        let duckingTimeout = null;
+
+        async function initBGM() {
+            if (bgmInitialized) return;
+            try {
+                await Tone.start();
+                bgmSynth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.05, decay: 0.2, sustain: 0.2, release: 0.6 }
+                }).toDestination();
+                
+                // Set volume awal sesuai slider
+                setToneVolume(appState.bgmVolume);
+
+                // Melodi ceria liburan keluarga (C Major / F Major / G Major)
+                const melodyNotes = [
+                    { time: "0:0:0", note: "C5", dur: "8n" },
+                    { time: "0:0:2", note: "E5", dur: "8n" },
+                    { time: "0:1:0", note: "G5", dur: "8n" },
+                    { time: "0:1:2", note: "E5", dur: "8n" },
+                    { time: "0:2:0", note: "A5", dur: "4n" },
+                    { time: "0:3:0", note: "G5", dur: "4n" },
+                    { time: "1:0:0", note: "F5", dur: "8n" },
+                    { time: "1:0:2", note: "A5", dur: "8n" },
+                    { time: "1:1:0", note: "G5", dur: "8n" },
+                    { time: "1:1:2", note: "E5", dur: "8n" },
+                    { time: "1:2:0", note: "D5", dur: "4n" },
+                    { time: "1:3:0", note: "C5", dur: "4n" }
+                ];
+
+                bgmLoop = new Tone.Part((time, value) => {
+                    if (appState.bgmOn && bgmSynth) {
+                        bgmSynth.triggerAttackRelease(value.note, value.dur, time);
+                    }
+                }, melodyNotes);
+
+                bgmLoop.loop = true;
+                bgmLoop.loopEnd = "2m";
+                Tone.Transport.bpm.value = 108;
+
+                if (appState.bgmOn) {
+                    Tone.Transport.start();
+                    bgmLoop.start(0);
+                }
+                bgmInitialized = true;
+            } catch (e) {
+                console.warn("Audio context menunggu interaksi:", e);
+            }
+        }
+
+        function setToneVolume(linearVal) {
+            if (!bgmSynth) return;
+            if (linearVal <= 0.001) {
+                bgmSynth.volume.value = -Infinity;
+            } else {
+                // Konversi 0..1 ke dB (-36dB s/d -8dB agar lembut dan nyaman)
+                const db = -36 + (linearVal * 28);
+                bgmSynth.volume.rampTo(db, 0.25);
+            }
+        }
+
+        // FITUR WAJIB AUTO-DUCKING AUDIO (Mengecil halus hingga 15% saat suara diputar)
+        function triggerAutoDucking(active) {
+            const badge = document.getElementById("duckingBadge");
+            if (active) {
+                appState.isDucking = true;
+                if (badge) badge.classList.remove("hidden");
+                const duckedVol = appState.bgmVolume * 0.15;
+                setToneVolume(duckedVol);
+            } else {
+                appState.isDucking = false;
+                if (badge) badge.classList.add("hidden");
+                setToneVolume(appState.bgmVolume);
+            }
+        }
+
+        function toggleBGM() {
+            initBGM();
+            appState.bgmOn = !appState.bgmOn;
+            const icon = document.getElementById("bgmIcon");
+            const label = document.getElementById("bgmLabel");
+            if (appState.bgmOn) {
+                icon.className = "fa-solid fa-music";
+                label.textContent = "BGM: ON";
+                if (bgmInitialized) {
+                    Tone.Transport.start();
+                    if (bgmLoop && bgmLoop.state !== "started") bgmLoop.start(0);
+                }
+            } else {
+                icon.className = "fa-solid fa-volume-xmark text-rose-700";
+                label.textContent = "BGM: OFF";
+                if (bgmInitialized) Tone.Transport.pause();
+            }
+        }
+
+        function updateBGMVolume(val) {
+            appState.bgmVolume = parseInt(val, 10) / 100;
+            document.getElementById("bgmVolumeValue").textContent = `${val}%`;
+            if (!appState.isDucking) {
+                setToneVolume(appState.bgmVolume);
+            }
+        }
+
+        function updateSFXVolume(val) {
+            appState.sfxVolume = parseInt(val, 10) / 100;
+            document.getElementById("sfxVolumeValue").textContent = `${val}%`;
+            updateEngineAudioPitch();
+        }
+
+        // Efek suara klik tombol yang lembut dan mengikuti slider volume tombol
+        function playSoftButtonClick() {
+            if (appState.sfxVolume <= 0.01) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const now = audioCtx.currentTime;
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(680, now + 0.05);
+                const maxGain = 0.045 * appState.sfxVolume;
+                gain.gain.setValueAtTime(maxGain, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.065);
+            } catch (e) {}
+        }
+
+        document.addEventListener("click", (e) => {
+            if (e.target.closest("button")) {
+                playSoftButtonClick();
+            }
+        });
+
+        function toggleTeacherVoice() {
+            appState.teacherVoiceOn = !appState.teacherVoiceOn;
+            const icon = document.getElementById("teacherVoiceIcon");
+            const label = document.getElementById("teacherVoiceLabel");
+            if (appState.teacherVoiceOn) {
+                icon.className = "fa-solid fa-volume-high";
+                label.textContent = "Suara Guru: ON";
+                showToast("Suara Panduan Bu Atika diaktifkan 🧕🔊");
+            } else {
+                icon.className = "fa-solid fa-volume-off text-rose-700";
+                label.textContent = "Suara Guru: OFF";
+                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                triggerAutoDucking(false);
+                showToast("Suara Panduan Bu Atika dimatikan 🔇");
+            }
+        }
+
+        // Suara Bahasa Indonesia (Bu Atika - id-ID) dengan Auto-Ducking
+        function speakIndonesian(text, forceSpeak = false) {
+            if (!appState.teacherVoiceOn && !forceSpeak) return;
+            if (!("speechSynthesis" in window)) {
+                showToast("Browser tidak mendukung Web Speech API.");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "id-ID";
+            utterance.rate = 1.02;
+            utterance.pitch = 1.12;
+
+            // Pilih suara perempuan Indonesia jika tersedia
+            const voices = window.speechSynthesis.getVoices();
+            const idVoice = voices.find(v => v.lang.includes("id") && (v.name.toLowerCase().includes("gadis") || v.name.toLowerCase().includes("female") || v.name.toLowerCase().includes("google"))) 
+                         || voices.find(v => v.lang.includes("id"));
+            if (idVoice) utterance.voice = idVoice;
+
+            utterance.onstart = () => triggerAutoDucking(true);
+            utterance.onend = () => triggerAutoDucking(false);
+            utterance.onerror = () => triggerAutoDucking(false);
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Suara Bahasa Inggris (Native Pronunciation - en-US) dengan Auto-Ducking
+        function speakEnglish(text) {
+            if (!("speechSynthesis" in window)) {
+                showToast("Browser tidak mendukung Web Speech API.");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "en-US";
+            utterance.rate = 0.94;
+            utterance.pitch = 1.05;
+
+            const voices = window.speechSynthesis.getVoices();
+            const enVoice = voices.find(v => v.lang === "en-US" && (v.name.includes("Google") || v.name.includes("Samantha") || v.name.includes("Zira")))
+                         || voices.find(v => v.lang.startsWith("en"));
+            if (enVoice) utterance.voice = enVoice;
+
+            utterance.onstart = () => triggerAutoDucking(true);
+            utterance.onend = () => triggerAutoDucking(false);
+            utterance.onerror = () => triggerAutoDucking(false);
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+        }
+
+        /* ===================================================================
+           4. GERBANG MASUK & NAVIGASI TAB
+           =================================================================== */
+        function playTeacherGreeting() {
+            speakIndonesian("Assalamu'alaikum dan halo anak-anak hebat! Selamat datang di Holiday Helpers: Helping Mom at Home bersama Bu Atika. Yuk isi nama lengkap dan kelasmu, lalu klik tombol Masuk ke Ruang Belajar!", true);
+        }
+
+        function handleEnterApp(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById("studentName").value.trim();
+            const classInput = document.getElementById("studentClass").value.trim();
+            const errBox = document.getElementById("gateErrorMsg");
+
+            if (!nameInput || !classInput) {
+                errBox.classList.remove("hidden");
+                speakIndonesian("Ups, jangan lupa isi nama lengkap dan kelasmu dulu ya sebelum masuk!", true);
+                return;
+            }
+
+            errBox.classList.add("hidden");
+            appState.studentName = nameInput;
+            appState.studentClass = classInput;
+
+            document.getElementById("displayStudentName").textContent = nameInput;
+            document.getElementById("displayStudentClass").textContent = classInput;
+
+            document.getElementById("welcomeGate").classList.add("hidden");
+            document.getElementById("mainApp").classList.remove("hidden");
+
+            initBGM();
+            updateLearningProgress();
+            selectChapter(0);
+            renderFlashcard();
+            renderLeaderboard();
+            resizeRaceCanvas();
+
+            speakIndonesian(`Selamat datang ${nameInput} dari ${classInput}! Ayo kita mulai petualangan membantu Ibu di rumah dari Peta Beranda!`);
+        }
+
+        function switchTab(tabName) {
+            const views = ["home", "tujuan", "materi", "flashcard", "game"];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.add("hidden");
+                const btn = document.getElementById(`tab-${v}`);
+                if (btn) btn.classList.remove("active-tab");
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove("hidden");
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) activeBtn.classList.add("active-tab");
+
+            // Tandai pos sudah dikunjungi untuk progres belajar
+            appState.visitedTabs[tabName] = true;
+            updateLearningProgress();
+
+            if (tabName === "tujuan") {
+                document.getElementById("badge-pos-tujuan").textContent = "Sudah Dibuka ✓";
+                speakIndonesian("Selamat datang di Pos 1: Tujuan Pembelajaran. Klik tombol Bacakan Tujuan untuk mendengarkan target belajar kita hari ini.");
+            } else if (tabName === "materi") {
+                document.getElementById("badge-pos-materi").textContent = "Sedang Dipelajari ✓";
+                speakIndonesian("Ini adalah Pos 2: Materi dan Suara. Dengarkan audio ringkasan, tonton video, dan klik ikon speaker pada setiap kosakata.");
+            } else if (tabName === "flashcard") {
+                document.getElementById("badge-pos-flashcard").textContent = "Aktif Berlatih ✓";
+                renderFlashcard();
+                speakIndonesian("Ayo asah ingatanmu di Pos 3: Kartu Hafalan! Klik kartu untuk membaliknya.");
+            } else if (tabName === "game") {
+                document.getElementById("badge-pos-game").textContent = "Arena Balap ✓";
+                setTimeout(resizeRaceCanvas, 50);
+                speakIndonesian("Selamat datang di Pos 4: Arena Balap Mobil Kebersihan! Pilih mode santai atau ngebut, lalu tekan Mulai Balapan!");
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateLearningProgress() {
+            // Bobot: 5 tab (masing-masing 12% = 60%) + hafalan kartu (20%) + main game (20%)
+            const tabCount = Object.values(appState.visitedTabs).filter(Boolean).length;
+            const tabScore = (tabCount / 5) * 60;
+
+            const masteredCount = flashcardsDeck.filter(c => c.mastered).length;
+            const fcScore = (masteredCount / flashcardsDeck.length) * 20;
+
+            const hasPlayed = leaderboardData.some(item => item.name === appState.studentName) ? 20 : 0;
+
+            const totalPercent = Math.min(100, Math.round(tabScore + fcScore + hasPlayed));
+            const percentEl = document.getElementById("progressPercentText");
+            const barEl = document.getElementById("progressBarFill");
+            if (percentEl) percentEl.textContent = `${totalPercent}%`;
+            if (barEl) barEl.style.width = `${totalPercent}%`;
+        }
+
+        /* ===================================================================
+           5. MODUL 1: TUJUAN PEMBELAJARAN
+           =================================================================== */
+        function readLearningObjectives() {
+            const fullText = "Tujuan Pembelajaran kita hari ini ada tiga. Pertama: Menguasai kosakata dan ungkapan bahasa Inggris seputar kegiatan membantu ibu membersihkan rumah, merapikan kamar, dan menyiapkan hidangan selama libur sekolah. Kedua: Mampu membedakan tugas dan gaya percakapan bahasa Inggris yang pas untuk anak jenjang SD maupun anak jenjang SMP. Ketiga: Siap mempraktikkan percakapan santai saat gotong royong di rumah secara percaya diri serta menyelesaikan tantangan kuis balap dengan skor terbaik.";
+            speakIndonesian(fullText, true);
+        }
+
+        /* ===================================================================
+           6. MODUL 2: MATERI INTERAKTIF, AUDIO & VIDEO
+           =================================================================== */
+        function toggleAudioBox() {
+            const box = document.getElementById("audioSummaryBox");
+            const btn = document.getElementById("btnToggleAudioBox");
+            box.classList.toggle("hidden");
+            btn.textContent = box.classList.contains("hidden") ? "Tampilkan Audio" : "Sembunyikan Audio";
+        }
+
+        function toggleVideoBox() {
+            const box = document.getElementById("videoPlayerBox");
+            const btn = document.getElementById("btnToggleVideoBox");
+            box.classList.toggle("hidden");
+            btn.textContent = box.classList.contains("hidden") ? "Tampilkan Video" : "Sembunyikan Video";
+        }
+
+        function openVideoModal() {
+            document.getElementById("videoConfigModal").classList.remove("hidden");
+        }
+
+        function closeVideoModal() {
+            document.getElementById("videoConfigModal").classList.add("hidden");
+        }
+
+        function applyCustomVideoUrl() {
+            const rawUrl = document.getElementById("customVideoUrlInput").value.trim();
+            if (!rawUrl) {
+                showToast("Masukkan tautan video terlebih dahulu.");
+                return;
+            }
+
+            const iframe = document.getElementById("learningVideoIframe");
+            const nativeVid = document.getElementById("learningVideoNative");
+
+            // Deteksi otomatis Imgur, MP4, YouTube, atau Google Drive
+            const imgurMatch = rawUrl.match(/imgur\.com\/(?:a\/|gallery\/)?([a-zA-Z0-9]+)/);
+            if (imgurMatch && imgurMatch[1] && !rawUrl.includes("youtube") && !rawUrl.includes("drive.google")) {
+                iframe.classList.add("hidden");
+                nativeVid.classList.remove("hidden");
+                nativeVid.src = `https://i.imgur.com/${imgurMatch[1]}.mp4`;
+                nativeVid.load();
+            } else if (rawUrl.match(/\.(mp4|webm|ogg)(\?.*)?$/i)) {
+                iframe.classList.add("hidden");
+                nativeVid.classList.remove("hidden");
+                nativeVid.src = rawUrl;
+                nativeVid.load();
+            } else {
+                nativeVid.classList.add("hidden");
+                nativeVid.pause();
+                iframe.classList.remove("hidden");
+
+                let embedUrl = rawUrl;
+                // Konversi YouTube watch?v= atau youtu.be/
+                const ytMatch = rawUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+                if (ytMatch && ytMatch[1]) {
+                    embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+                }
+                // Konversi Google Drive /view menjadi /preview
+                const gdriveMatch = rawUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+                if (gdriveMatch && gdriveMatch[1]) {
+                    embedUrl = `https://drive.google.com/file/d/${gdriveMatch[1]}/preview`;
+                }
+                iframe.src = embedUrl;
+            }
+
+            closeVideoModal();
+            showToast("Tautan video pembelajaran berhasil diperbarui! 🎬");
+        }
+
+        function selectChapter(idx) {
+            appState.activeChapter = idx;
+            document.querySelectorAll(".chapter-tab-btn").forEach((btn, i) => {
+                if (i === idx) btn.classList.add("active-tab");
+                else btn.classList.remove("active-tab");
+            });
+
+            const chap = CHAPTERS_DATA[idx];
+            const container = document.getElementById("chapterContentContainer");
+
+            let html = `
+                <div class="bg-gradient-to-r from-amber-200 via-yellow-100 to-sky-100 border-3 border-amber-300 rounded-3xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-fredoka font-extrabold text-xl sm:text-2xl text-slate-900">${chap.title}</h3>
+                        <p class="text-sm font-semibold text-amber-900">${chap.subtitle}</p>
+                        <div class="mt-2 bg-white/90 border border-amber-300 rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-slate-700">
+                            <strong class="text-amber-800">💡 Tip Bu Atika:</strong> ${chap.tip}
+                        </div>
+                    </div>
+                    <button type="button" onclick="speakIndonesian('${chap.tip.replace(/'/g, "\\'")}')" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-xs sm:text-sm shrink-0 cursor-pointer">
+                        🧕 Bacakan Tip
+                    </button>
+                </div>
+            `;
+
+            if (!chap.isDialogue) {
+                html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">`;
+                chap.items.forEach((item, itemIdx) => {
+                    const safeEn = item.en.replace(/'/g, "\\'");
+                    const safeEx = item.ex.replace(/'/g, "\\'");
+                    html += `
+                        <div class="bg-amber-50/90 hover:bg-amber-100/90 transition border-2 border-amber-300 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-12 h-12 rounded-2xl bg-white border-2 border-amber-300 flex items-center justify-center text-2xl shadow-sm shrink-0">
+                                        ${item.emoji}
+                                    </span>
+                                    <div>
+                                        <span class="text-[11px] font-bold text-amber-700 uppercase">Istilah #${itemIdx + 1}</span>
+                                        <h4 class="font-fredoka font-extrabold text-lg sm:text-xl text-slate-900">${item.en}</h4>
+                                        <p class="text-xs sm:text-sm font-bold text-sky-800">${item.id}</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="speakEnglish('${safeEn}')" 
+                                        class="btn-3d-gold w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0 cursor-pointer"
+                                        title="Dengarkan pelafalan istilah">
+                                    🔊
+                                </button>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-3 border border-amber-200 flex items-center justify-between gap-2">
+                                <p class="text-xs sm:text-sm text-slate-700 italic">"${item.ex}"</p>
+                                <button type="button" onclick="speakEnglish('${safeEx}')" 
+                                        class="btn-3d-gold px-2.5 py-1.5 rounded-xl text-xs shrink-0 cursor-pointer"
+                                        title="Dengarkan contoh kalimat">
+                                    🔊 Kalimat
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            } else {
+                // Bab 4: Dialog Ibu dan Anak
+                html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">`;
+                chap.items.forEach((item) => {
+                    const safeEn = item.en.replace(/'/g, "\\'");
+                    html += `
+                        <div class="bg-gradient-to-br from-amber-50 to-sky-50 border-2 border-amber-300 rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full">
+                                    ${item.emoji} ${item.context}
+                                </span>
+                                <button type="button" onclick="speakEnglish('${safeEn}')" 
+                                        class="btn-3d-gold px-3.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer">
+                                    <span>🔊</span> <span>Dengar Dialog</span>
+                                </button>
+                            </div>
+                            <p class="font-fredoka font-bold text-base sm:text-lg text-slate-900 leading-snug">
+                                "${item.en}"
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-600 bg-white/90 px-3.5 py-2 rounded-xl border border-amber-200">
+                                🇮🇩 <em>${item.id}</em>
+                            </p>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        /* ===================================================================
+           7. MODUL 3: KARTU HAFALAN AKTIF (24 FLIP CARDS)
+           =================================================================== */
+        function renderFlashcard() {
+            const card = flashcardsDeck[appState.fcIndex];
+            const inner = document.getElementById("flashcardInner");
+            inner.classList.remove("is-flipped");
+
+            // Sembunyikan hint saat ganti kartu
+            const hintBox = document.getElementById("fcHintDisplay");
+            hintBox.classList.add("hidden");
+
+            document.getElementById("fcCounterText").textContent = `${appState.fcIndex + 1} / ${flashcardsDeck.length}`;
+            const masteredTotal = flashcardsDeck.filter(c => c.mastered).length;
+            document.getElementById("fcMasteredCount").textContent = masteredTotal;
+            document.getElementById("fcReviewCount").textContent = flashcardsDeck.length - masteredTotal;
+
+            document.getElementById("fcCategoryBadge").textContent = card.category;
+            document.getElementById("fcEmoji").textContent = card.emoji;
+
+            const statusBadge = document.getElementById("fcStatusBadge");
+            if (card.mastered) {
+                statusBadge.textContent = "Sudah Hafal ✅";
+                statusBadge.className = "bg-emerald-200 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full";
+            } else {
+                statusBadge.textContent = "Perlu Dilatih 🔄";
+                statusBadge.className = "bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full";
+            }
+
+            if (!appState.fcReverse) {
+                document.getElementById("fcFrontLabel").textContent = "Bahasa Inggris (English)";
+                document.getElementById("fcFrontText").textContent = card.en;
+                document.getElementById("fcBackLabel").textContent = "Arti Bahasa Indonesia";
+                document.getElementById("fcBackText").textContent = card.idText;
+            } else {
+                document.getElementById("fcFrontLabel").textContent = "Bahasa Indonesia";
+                document.getElementById("fcFrontText").textContent = card.idText;
+                document.getElementById("fcBackLabel").textContent = "Ungkapan Bahasa Inggris";
+                document.getElementById("fcBackText").textContent = card.en;
+            }
+            document.getElementById("fcExampleText").textContent = card.example;
+        }
+
+        function flipCurrentCard() {
+            document.getElementById("flashcardInner").classList.toggle("is-flipped");
+        }
+
+        function toggleFlashcardDirection() {
+            appState.fcReverse = !appState.fcReverse;
+            document.getElementById("flashcardDirectionText").textContent = appState.fcReverse ? "Mode: ID → EN" : "Mode: EN → ID";
+            renderFlashcard();
+            showToast(appState.fcReverse ? "Arah soal diubah: Indonesia → Inggris" : "Arah soal diubah: Inggris → Indonesia");
+        }
+
+        function shuffleFlashcards() {
+            for (let i = flashcardsDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [flashcardsDeck[i], flashcardsDeck[j]] = [flashcardsDeck[j], flashcardsDeck[i]];
+            }
+            appState.fcIndex = 0;
+            renderFlashcard();
+            showToast("24 Kartu Hafalan berhasil diacak! 🔀");
+        }
+
+        function showFlashcardHint() {
+            const card = flashcardsDeck[appState.fcIndex];
+            const hintBox = document.getElementById("fcHintDisplay");
+            const targetWord = appState.fcReverse ? card.en : card.idText;
+            const clue = targetWord.slice(0, Math.ceil(targetWord.length * 0.45)) + "...";
+            hintBox.textContent = `💡 Petunjuk: Diawali huruf "${clue}"`;
+            hintBox.classList.remove("hidden");
+        }
+
+        function speakCurrentFlashcard() {
+            const card = flashcardsDeck[appState.fcIndex];
+            speakEnglish(card.en);
+        }
+
+        function markFlashcard(isMastered) {
+            flashcardsDeck[appState.fcIndex].mastered = isMastered;
+            updateLearningProgress();
+            if (isMastered) {
+                showToast("Hebat! Kartu ditandai Sudah Hafal ✅");
+            } else {
+                showToast("Oke, kartu akan diulangi nanti 🔄");
+            }
+            nextFlashcard();
+        }
+
+        function nextFlashcard() {
+            appState.fcIndex = (appState.fcIndex + 1) % flashcardsDeck.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            appState.fcIndex = (appState.fcIndex - 1 + flashcardsDeck.length) % flashcardsDeck.length;
+            renderFlashcard();
+        }
+
+        /* ===================================================================
+           8. MODUL 4: GAME BALAP KANVAS HTML5 & ENGINE AUDIO WEB AUDIO API
+           =================================================================== */
+        let raceState = {
+            running: false,
+            qIndex: 0,
+            score: 0,
+            correctCount: 0,
+            streak: 0,
+            turboActive: false,
+            playerProgress: 0, // 0..100
+            enemyProgress: 0,  // 0..100
+            timerSec: 0,
+            timerInterval: null,
+            roadOffset: 0,
+            particles: [],
+            questions: []
+        };
+
+        // Native Web Audio API Engine Sound Synthesizer
+        let audioCtx = null;
+        let playerEngineOsc = null;
+        let playerEngineGain = null;
+        let enemyEngineOsc = null;
+        let enemyEngineGain = null;
+        let tireNoiseGain = null;
+        let engineRunning = false;
+
+        function startEngineAudio() {
+            if (!appState.engineSoundOn || engineRunning || appState.sfxVolume <= 0.01) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+
+                const sfxScale = appState.sfxVolume;
+
+                // Mesin Mobil Keluarga Biru (Sawtooth lembut berfilter lowpass)
+                playerEngineOsc = audioCtx.createOscillator();
+                const playerFilter = audioCtx.createBiquadFilter();
+                playerEngineGain = audioCtx.createGain();
+                playerEngineOsc.type = "sawtooth";
+                playerEngineOsc.frequency.value = 68;
+                playerFilter.type = "lowpass";
+                playerFilter.frequency.value = 210;
+                playerEngineGain.gain.value = 0.035 * sfxScale;
+
+                playerEngineOsc.connect(playerFilter);
+                playerFilter.connect(playerEngineGain);
+                playerEngineGain.connect(audioCtx.destination);
+                playerEngineOsc.start();
+
+                // Mesin Truk Monster Debu (Square berat)
+                enemyEngineOsc = audioCtx.createOscillator();
+                const enemyFilter = audioCtx.createBiquadFilter();
+                enemyEngineGain = audioCtx.createGain();
+                enemyEngineOsc.type = "square";
+                enemyEngineOsc.frequency.value = 46;
+                enemyFilter.type = "lowpass";
+                enemyFilter.frequency.value = 140;
+                enemyEngineGain.gain.value = 0.022 * sfxScale;
+
+                enemyEngineOsc.connect(enemyFilter);
+                enemyFilter.connect(enemyEngineGain);
+                enemyEngineGain.connect(audioCtx.destination);
+                enemyEngineOsc.start();
+
+                // Deru Ban di Aspal (White noise terfilter)
+                const bufferSize = audioCtx.sampleRate * 2;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+                const whiteNoise = audioCtx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                whiteNoise.loop = true;
+
+                const tireFilter = audioCtx.createBiquadFilter();
+                tireFilter.type = "bandpass";
+                tireFilter.frequency.value = 650;
+
+                tireNoiseGain = audioCtx.createGain();
+                tireNoiseGain.gain.value = 0.012 * sfxScale;
+
+                whiteNoise.connect(tireFilter);
+                tireFilter.connect(tireNoiseGain);
+                tireNoiseGain.connect(audioCtx.destination);
+                whiteNoise.start();
+
+                engineRunning = true;
+            } catch (e) {
+                console.warn("Engine sound error:", e);
+            }
+        }
+
+        function updateEngineAudioPitch() {
+            if (!engineRunning || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const sfxScale = appState.sfxVolume;
+            if (raceState.turboActive) {
+                playerEngineOsc.frequency.setTargetAtTime(135, now, 0.1);
+                playerEngineGain.gain.setTargetAtTime(0.055 * sfxScale, now, 0.1);
+                enemyEngineGain.gain.setTargetAtTime(0.022 * sfxScale, now, 0.1);
+                tireNoiseGain.gain.setTargetAtTime(0.022 * sfxScale, now, 0.1);
+            } else {
+                const baseFreq = raceState.gameMode === "Ngebut" ? 85 : 68;
+                playerEngineOsc.frequency.setTargetAtTime(baseFreq, now, 0.15);
+                playerEngineGain.gain.setTargetAtTime(0.035 * sfxScale, now, 0.15);
+                enemyEngineGain.gain.setTargetAtTime(0.022 * sfxScale, now, 0.15);
+                tireNoiseGain.gain.setTargetAtTime(0.012 * sfxScale, now, 0.15);
+            }
+        }
+
+        function playBoostChime(isCorrect) {
+            if (appState.sfxVolume <= 0.01) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = isCorrect ? "triangle" : "sawtooth";
+                const now = audioCtx.currentTime;
+                if (isCorrect) {
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                } else {
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+                }
+                const maxGain = 0.08 * appState.sfxVolume;
+                gain.gain.setValueAtTime(maxGain, now);
+                gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.32);
+            } catch (e) {}
+        }
+
+        function stopEngineAudio() {
+            if (!engineRunning) return;
+            try {
+                if (playerEngineOsc) playerEngineOsc.stop();
+                if (enemyEngineOsc) enemyEngineOsc.stop();
+            } catch (e) {}
+            engineRunning = false;
+        }
+
+        function toggleEngineAudio() {
+            appState.engineSoundOn = !appState.engineSoundOn;
+            const btn = document.getElementById("btnEngineSound");
+            btn.textContent = appState.engineSoundOn ? "🏎️ Suara Mesin: ON" : "🔇 Suara Mesin: OFF";
+            if (!appState.engineSoundOn) stopEngineAudio();
+            else if (raceState.running) startEngineAudio();
+        }
+
+        function setGameMode(mode) {
+            appState.gameMode = mode;
+            document.getElementById("btnModeSantai").classList.toggle("active-tab", mode === "Santai");
+            document.getElementById("btnModeNgebut").classList.toggle("active-tab", mode === "Ngebut");
+            showToast(`Mode balap dipilih: ${mode === "Ngebut" ? "🚀 Mode Ngebut (Waktu 15 detik/soal)" : "🐢 Mode Santai (Waktu 30 detik/soal)"}`);
+        }
+
+        function startRaceGame() {
+            raceState = {
+                running: true,
+                qIndex: 0,
+                score: 0,
+                correctCount: 0,
+                streak: 0,
+                turboActive: false,
+                playerProgress: 4,
+                enemyProgress: 4,
+                timerSec: appState.gameMode === "Ngebut" ? 15 : 30,
+                timerInterval: null,
+                roadOffset: 0,
+                particles: [],
+                questions: [...QUIZ_BANK].sort(() => Math.random() - 0.5)
+            };
+
+            document.getElementById("raceOverlay").classList.add("hidden");
+            document.getElementById("quizQuestionBox").classList.remove("hidden");
+            updateHUD();
+            startEngineAudio();
+            loadRaceQuestion();
+        }
+
+        function updateHUD() {
+            document.getElementById("hudScore").textContent = raceState.score;
+            document.getElementById("hudQuestionNum").textContent = `${Math.min(raceState.qIndex + 1, 25)} / 25`;
+            document.getElementById("hudStreak").textContent = raceState.turboActive ? `${raceState.streak} ⚡TURBO!` : `${raceState.streak} 🔥`;
+            document.getElementById("hudTimer").textContent = `${raceState.timerSec}s`;
+        }
+
+        function loadRaceQuestion() {
+            if (raceState.qIndex >= raceState.questions.length || raceState.playerProgress >= 96 || raceState.enemyProgress >= 96) {
+                finishRaceGame();
+                return;
+            }
+
+            const qObj = raceState.questions[raceState.qIndex];
+            document.getElementById("qCategoryBadge").textContent = qObj.cat;
+            document.getElementById("qText").textContent = `${raceState.qIndex + 1}. ${qObj.q}`;
+            document.getElementById("qHintBox").classList.add("hidden");
+
+            const optsGrid = document.getElementById("qOptionsGrid");
+            const letters = ["A", "B", "C", "D"];
+            optsGrid.innerHTML = "";
+
+            qObj.opts.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "btn-3d-gold p-3.5 sm:p-4 rounded-2xl text-left flex items-center gap-3 cursor-pointer text-sm sm:text-base";
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-white text-amber-950 font-fredoka font-extrabold flex items-center justify-center shrink-0 border-2 border-amber-500">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-semibold">${optText}</span>
+                `;
+                btn.onclick = () => submitRaceAnswer(idx, btn);
+                optsGrid.appendChild(btn);
+            });
+
+            // Reset timer soal
+            clearInterval(raceState.timerInterval);
+            raceState.timerSec = appState.gameMode === "Ngebut" ? 15 : 30;
+            updateHUD();
+
+            raceState.timerInterval = setInterval(() => {
+                if (!raceState.running) return;
+                raceState.timerSec--;
+                // Truk lawan merayap perlahan seiring waktu
+                const enemyStep = appState.gameMode === "Ngebut" ? 0.28 : 0.15;
+                raceState.enemyProgress = Math.min(96, raceState.enemyProgress + enemyStep);
+                updateHUD();
+
+                if (raceState.enemyProgress >= 96) {
+                    finishRaceGame();
+                } else if (raceState.timerSec <= 0) {
+                    handleWrongAnswer("Waktu habis! Truk Monster Debu menyalip!");
+                }
+            }, 1000);
+        }
+
+        function useQuizHint() {
+            const qObj = raceState.questions[raceState.qIndex];
+            const hintBox = document.getElementById("qHintBox");
+            hintBox.textContent = `💡 Petunjuk Bu Atika: ${qObj.hint}`;
+            hintBox.classList.remove("hidden");
+        }
+
+        function speakCurrentQuestion() {
+            const qObj = raceState.questions[raceState.qIndex];
+            speakIndonesian(qObj.q, true);
+        }
+
+        function submitRaceAnswer(selectedIdx, btnEl) {
+            if (!raceState.running) return;
+            clearInterval(raceState.timerInterval);
+
+            const qObj = raceState.questions[raceState.qIndex];
+            const allBtns = document.querySelectorAll("#qOptionsGrid button");
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIdx === qObj.ans) {
+                // JAWABAN BENAR
+                btnEl.classList.remove("btn-3d-gold");
+                btnEl.classList.add("btn-3d-emerald");
+                playBoostChime(true);
+
+                raceState.correctCount++;
+                raceState.streak++;
+                raceState.turboActive = raceState.streak >= 3;
+                updateEngineAudioPitch();
+
+                const points = raceState.turboActive ? 15 : 10;
+                raceState.score += points;
+
+                const boost = raceState.turboActive ? 5.2 : 3.8;
+                raceState.playerProgress = Math.min(96, raceState.playerProgress + boost);
+
+                // Efek partikel turbo
+                for (let i = 0; i < 16; i++) {
+                    raceState.particles.push({
+                        x: (raceState.playerProgress / 100) * 600,
+                        y: 175 + (Math.random() * 20 - 10),
+                        vx: -3 - Math.random() * 4,
+                        vy: (Math.random() - 0.5) * 3,
+                        life: 30,
+                        color: raceState.turboActive ? "#38bdf8" : "#fde047"
+                    });
+                }
+
+                showToast(raceState.turboActive ? `⚡ MODE TURBO AKTIF! +${points} Poin!` : `✅ Tepat Sekali! +${points} Poin!`);
+            } else {
+                // JAWABAN SALAH
+                btnEl.style.background = "linear-gradient(180deg, #fda4af 0%, #e11d48 100%)";
+                btnEl.style.color = "#ffffff";
+                allBtns[qObj.ans].classList.remove("btn-3d-gold");
+                allBtns[qObj.ans].classList.add("btn-3d-emerald");
+                handleWrongAnswer("Kurang tepat! Truk Monster Debu melaju ke depan!");
+            }
+
+            updateHUD();
+
+            setTimeout(() => {
+                raceState.qIndex++;
+                loadRaceQuestion();
+            }, 1150);
+        }
+
+        function handleWrongAnswer(msg) {
+            playBoostChime(false);
+            raceState.streak = 0;
+            raceState.turboActive = false;
+            updateEngineAudioPitch();
+            raceState.enemyProgress = Math.min(96, raceState.enemyProgress + 4.8);
+            showToast(`⚠️ ${msg}`);
+        }
+
+        function finishRaceGame() {
+            raceState.running = false;
+            clearInterval(raceState.timerInterval);
+            stopEngineAudio();
+
+            document.getElementById("quizQuestionBox").classList.add("hidden");
+            const overlay = document.getElementById("raceOverlay");
+            overlay.classList.remove("hidden");
+
+            const isWin = raceState.playerProgress >= raceState.enemyProgress;
+            const accuracy = Math.round((raceState.correctCount / 25) * 100);
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+            document.getElementById("overlayEmoji").textContent = isWin ? "🏆🏡✨" : "🧹💨";
+            document.getElementById("overlayTitle").textContent = isWin 
+                ? "SELAMAT! Rumah Bersih & Berkilau!" 
+                : "Ayo Coba Lagi! Monster Debu Menang Tipis!";
+            document.getElementById("overlayDesc").innerHTML = `
+                Skor Akhir <strong>${appState.studentName}</strong>: <span class="text-amber-700 font-extrabold text-lg">${raceState.score} Poin</span> (Akurasi <strong>${accuracy}%</strong>).<br>
+                Hasilmu sudah otomatis masuk ke Papan Peringkat!
+            `;
+
+            // Simpan ke leaderboard
+            const record = {
+                name: appState.studentName || "Peserta Hebat",
+                class: appState.studentClass || "Umum",
+                score: raceState.score,
+                accuracy: accuracy,
+                mode: appState.gameMode,
+                status: isWin ? "Menang 🏆" : "Selesai 🎯",
+                time: timeStr
+            };
+
+            leaderboardData.push(record);
+            leaderboardData.sort((a, b) => (b.score - a.score) || (b.accuracy - a.accuracy));
+            localStorage.setItem("hh_leaderboard", JSON.stringify(leaderboardData));
+
+            renderLeaderboard();
+            updateLearningProgress();
+            sendToGoogleSpreadsheet(record);
+
+            if (isWin) {
+                speakIndonesian(`Luar biasa ${appState.studentName}! Mobil Keluarga Biru berhasil mencapai garis finis Rumah Bersih dan Berkilau dengan skor ${raceState.score}!`);
+            } else {
+                speakIndonesian(`Bagus sekali ${appState.studentName}! Kamu meraih skor ${raceState.score}. Ayo mainkan lagi untuk mengalahkan Truk Monster Debu!`);
+            }
+        }
+
+        /* ===================================================================
+           9. RENDER KANVAS BALAP (BLUE FAMILY CAR VS MESSY DUST TRUCK)
+           =================================================================== */
+        const canvas = document.getElementById("raceCanvas");
+        const ctx = canvas.getContext("2d");
+
+        function resizeRaceCanvas() {
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = Math.max(320, rect.width);
+            canvas.height = 290;
+        }
+        window.addEventListener("resize", resizeRaceCanvas);
+
+        function drawRaceScene() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. Langit Cerah & Matahari Tersenyum
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.52);
+            skyGrad.addColorStop(0, "#38bdf8");
+            skyGrad.addColorStop(1, "#fef08a");
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h * 0.52);
+
+            // Matahari Emas
+            ctx.fillStyle = "#facc15";
+            ctx.beginPath();
+            ctx.arc(w - 75, 48, 28, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#fef08a";
+            ctx.lineWidth = 5;
+            ctx.stroke();
+
+            // Awan Kartun
+            drawCloud(90 - ((raceState.roadOffset * 0.2) % (w + 120)), 42);
+            drawCloud(w * 0.55 - ((raceState.roadOffset * 0.15) % (w + 120)), 55);
+
+            // 2. Rumput Hijau Segar di Pinggir Jalan
+            ctx.fillStyle = "#4ade80";
+            ctx.fillRect(0, h * 0.48, w, h * 0.52);
+
+            // 3. Aspal Lintasan Balap 2 Jalur
+            const roadTop = h * 0.54;
+            const roadHeight = h * 0.40;
+            ctx.fillStyle = "#334155";
+            ctx.fillRect(0, roadTop, w, roadHeight);
+
+            // Pinggiran Jalan Kuning-Putih
+            ctx.fillStyle = "#fbbf24";
+            ctx.fillRect(0, roadTop - 5, w, 6);
+            ctx.fillRect(0, roadTop + roadHeight - 1, w, 6);
+
+            // Garis Putus-Putus Tengah Jalan
+            if (raceState.running) {
+                raceState.roadOffset += raceState.turboActive ? 9 : 4.5;
+            }
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 4;
+            ctx.setLineDash([24, 18]);
+            ctx.lineDashOffset = -raceState.roadOffset;
+            ctx.beginPath();
+            ctx.moveTo(0, roadTop + roadHeight / 2);
+            ctx.lineTo(w, roadTop + roadHeight / 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 4. Garis Finis: Rumah Bersih & Berkilau (Sparkling Clean Home)
+            const finishX = w - 88;
+            // Kotak-kotak hitam putih garis finis
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 2; col++) {
+                    ctx.fillStyle = (row + col) % 2 === 0 ? "#ffffff" : "#0f172a";
+                    ctx.fillRect(finishX + col * 10, roadTop + row * (roadHeight / 8), 10, roadHeight / 8);
+                }
+            }
+            // Ikon Rumah Bersih & Berkilau di ujung kanan atas jalan
+            drawCleanHome(w - 75, roadTop - 56);
+
+            // 5. Partikel Debu / Turbo
+            raceState.particles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life--;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, Math.max(2, p.life / 5), 0, Math.PI * 2);
+                ctx.fill();
+                if (p.life <= 0) raceState.particles.splice(idx, 1);
+            });
+
+            // 6. Kendaraan Lawan (Jalur Atas): Truk Monster Debu (Messy Dust Truck)
+            const usableTrack = Math.max(120, finishX - 95);
+            const enemyX = 24 + (raceState.enemyProgress / 100) * usableTrack;
+            const enemyY = roadTop + 8;
+            drawDustTruck(enemyX, enemyY);
+
+            // 7. Kendaraan Pemain (Jalur Bawah): Mobil Keluarga Biru (Blue Family Car)
+            const playerX = 24 + (raceState.playerProgress / 100) * usableTrack;
+            const playerY = roadTop + roadHeight / 2 + 8;
+            drawBlueFamilyCar(playerX, playerY, raceState.turboActive);
+
+            requestAnimationFrame(drawRaceScene);
+        }
+
+        function drawCloud(x, y) {
+            ctx.fillStyle = "rgba(255,255,255,0.9)";
+            ctx.beginPath();
+            ctx.arc(x, y, 16, 0, Math.PI * 2);
+            ctx.arc(x + 18, y - 4, 20, 0, Math.PI * 2);
+            ctx.arc(x + 36, y, 15, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawCleanHome(x, y) {
+            // Dinding rumah cerah
+            ctx.fillStyle = "#fef9c3";
+            ctx.fillRect(x, y + 18, 56, 36);
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y + 18, 56, 36);
+
+            // Atap merah cerah
+            ctx.fillStyle = "#f97316";
+            ctx.beginPath();
+            ctx.moveTo(x - 6, y + 18);
+            ctx.lineTo(x + 28, y - 4);
+            ctx.lineTo(x + 62, y + 18);
+            ctx.closePath();
+            ctx.fill();
+
+            // Pintu & Jendela
+            ctx.fillStyle = "#0284c7";
+            ctx.fillRect(x + 22, y + 32, 12, 22);
+            ctx.fillStyle = "#7dd3fc";
+            ctx.fillRect(x + 7, y + 26, 10, 10);
+            ctx.fillRect(x + 39, y + 26, 10, 10);
+
+            // Label Finis
+            ctx.fillStyle = "#065f46";
+            ctx.font = "bold 10px Fredoka, sans-serif";
+            ctx.fillText("✨ CLEAN HOME", x - 8, y - 8);
+        }
+
+        function drawDustTruck(x, y) {
+            // Asap debu di belakang truk
+            ctx.fillStyle = "rgba(120, 113, 108, 0.55)";
+            ctx.beginPath();
+            ctx.arc(x - 8, y + 24, 10, 0, Math.PI * 2);
+            ctx.arc(x - 18, y + 20, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Bak Truk Ungu-Cokelat Berantakan
+            ctx.fillStyle = "#7e22ce";
+            ctx.beginPath();
+            ctx.roundRect(x, y + 4, 46, 26, 6);
+            ctx.fill();
+
+            // Kabin Truk
+            ctx.fillStyle = "#a855f7";
+            ctx.beginPath();
+            ctx.roundRect(x + 44, y + 10, 22, 20, 5);
+            ctx.fill();
+
+            // Mata Robot Lawan
+            ctx.fillStyle = "#fde047";
+            ctx.fillRect(x + 52, y + 14, 10, 6);
+
+            // Roda
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath();
+            ctx.arc(x + 14, y + 32, 8, 0, Math.PI * 2);
+            ctx.arc(x + 52, y + 32, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Label
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 10px Inter, sans-serif";
+            ctx.fillText("👾 Dust Truck", x + 2, y);
+        }
+
+        function drawBlueFamilyCar(x, y, isTurbo) {
+            // Efek Api Turbo Biru-Emas
+            if (isTurbo) {
+                ctx.fillStyle = "#38bdf8";
+                ctx.beginPath();
+                ctx.moveTo(x, y + 14);
+                ctx.lineTo(x - 24, y + 20);
+                ctx.lineTo(x, y + 26);
+                ctx.fill();
+            }
+
+            // Bodi Mobil Keluarga Biru Cerah
+            ctx.fillStyle = "#0284c7";
+            ctx.beginPath();
+            ctx.roundRect(x, y + 12, 68, 20, 8);
+            ctx.fill();
+
+            // Atap & Kaca Mobil
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath();
+            ctx.roundRect(x + 12, y + 2, 40, 14, 6);
+            ctx.fill();
+
+            ctx.fillStyle = "#e0f2fe";
+            ctx.fillRect(x + 16, y + 5, 14, 8);
+            ctx.fillRect(x + 34, y + 5, 14, 8);
+
+            // Roda
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath();
+            ctx.arc(x + 16, y + 33, 8, 0, Math.PI * 2);
+            ctx.arc(x + 52, y + 33, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#fde047";
+            ctx.beginPath();
+            ctx.arc(x + 16, y + 33, 3.5, 0, Math.PI * 2);
+            ctx.arc(x + 52, y + 33, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Label
+            ctx.fillStyle = "#fef08a";
+            ctx.font = "bold 10px Inter, sans-serif";
+            ctx.fillText("🚙 Family Car", x + 4, y - 1);
+        }
+
+        /* ===================================================================
+           10. PAPAN PERINGKAT TOP 5, EKSPOR EXCEL (.CSV) & GOOGLE SHEET
+           =================================================================== */
+        function renderLeaderboard() {
+            const tbody = document.getElementById("leaderboardTableBody");
+            const top5 = leaderboardData.slice(0, 5);
+            const medals = ["🥇 #1", "🥈 #2", "🥉 #3", "🏅 #4", "🏅 #5"];
+
+            tbody.innerHTML = top5.map((row, idx) => `
+                <tr class="${idx === 0 ? 'bg-amber-50/90 font-bold' : 'hover:bg-amber-50/50'}">
+                    <td class="p-3.5 font-fredoka text-amber-900">${medals[idx]}</td>
+                    <td class="p-3.5 text-slate-900 font-semibold">${row.name}</td>
+                    <td class="p-3.5 text-slate-600">${row.class}</td>
+                    <td class="p-3.5 font-fredoka font-extrabold text-amber-700">${row.score}</td>
+                    <td class="p-3.5 font-semibold text-emerald-700">${row.accuracy}%</td>
+                    <td class="p-3.5"><span class="bg-amber-200 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full">${row.mode}</span></td>
+                    <td class="p-3.5 font-semibold">${row.status}</td>
+                    <td class="p-3.5 text-slate-500">${row.time}</td>
+                </tr>
+            `).join("");
+        }
+
+        function exportLeaderboardCSV() {
+            const headers = ["Peringkat", "Nama", "Kelas", "Skor", "Akurasi %", "Mode", "Status", "Waktu"];
+            const rows = leaderboardData.map((r, i) => [
+                i + 1,
+                `"${r.name.replace(/"/g, '""')}"`,
+                `"${r.class.replace(/"/g, '""')}"`,
+                r.score,
+                `${r.accuracy}%`,
+                r.mode,
+                `"${r.status}"`,
+                r.time
+            ]);
+
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Rekap_Nilai_Holiday_Helpers_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast("File Excel (.CSV) rekap nilai berhasil diunduh! 📥");
+        }
+
+        function openSpreadsheetModal() {
+            document.getElementById("spreadsheetWebhookInput").value = appState.spreadsheetWebhook;
+            document.getElementById("spreadsheetModal").classList.remove("hidden");
+        }
+
+        function closeSpreadsheetModal() {
+            document.getElementById("spreadsheetModal").classList.add("hidden");
+        }
+
+        function saveSpreadsheetWebhook() {
+            const url = document.getElementById("spreadsheetWebhookInput").value.trim();
+            appState.spreadsheetWebhook = url;
+            localStorage.setItem("hh_spreadsheet_webhook", url);
+            closeSpreadsheetModal();
+            showToast(url ? "Link Webhook Google Spreadsheet berhasil disimpan! 📊" : "Link Webhook dikosongkan.");
+        }
+
+        async function sendToGoogleSpreadsheet(record) {
+            if (!appState.spreadsheetWebhook) return;
+            try {
+                await fetch(appState.spreadsheetWebhook, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(record)
+                });
+                showToast("Nilai otomatis terkirim ke Google Spreadsheet Guru! ☁️");
+            } catch (e) {
+                console.warn("Gagal mengirim ke Spreadsheet:", e);
+            }
+        }
+
+        /* ===================================================================
+           11. UTILITAS NOTIFIKASI TOAST & INISIALISASI WINDOW ONLOAD
+           =================================================================== */
+        function showToast(message) {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = "bg-white/95 border-3 border-amber-400 text-slate-900 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300";
+            toast.innerHTML = `<span>🌟</span> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(10px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        window.onload = function () {
+            resizeRaceCanvas();
+            drawRaceScene();
+        };
+    </script>
+</body>
+</html>
